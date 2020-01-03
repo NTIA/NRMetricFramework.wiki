@@ -1,23 +1,22 @@
 # Subjective Datasets
 
-This webpage identifies image quality analysis (IQA) and video quality analysis (VQA) datasets that are particularly suited for NR metric development. Our selection criteria are:
+This webpage identifies image quality analysis (IQA) and video quality analysis (VQA) datasets that are particularly suited for NR metric development. Our ideal selection criteria are:
 * All media can be downloaded royalty free for research & development purposes
 * Simulated and outdated impairments are avoided
 * Video sequences are short (e.g., 4 seconds); temporal changes in quality are avoided 
 * The dataset implements an [unrepeated scene experiment design](https://link.springer.com/article/10.1007/s41233-019-0026-4)
-* Experiment design adheres to best practices  
 
-Datasets that fail one or more of these critera will be labeled **suboptimal**. 
+Datasets labeled **suboptimal** fail to meet these critera.
 
 Most subjective test have experiment designs that split media into subcategories. For example, the CCRIQ dataset contains identical photographs rated on both an HD monitor and a 4K monitor. Each dataset's available categories are identified and numbered below. The category numbers will let you analyze an NR metric's performance for that factor. See the [dataset structure](DatasetStructure) wiki page for details.
 
 ## Dataset Variables
 
 The following MAT files contain MATLAB variables that describe datasets. Scroll down for descriptions of these datasets.
-* `iqa_camera.mat` = image datasets for camera capture: bid, ccriq, cv, cid2013, its4s2, livewild
-* `vqa_camera.mat` = video datasets for camera capture: its4s3, its4s4, konvid1k
-* `vqa_broadcast.mat` = video datasets for broadcast: its4s vqegHDcuts, AND
-* `diqa_ocr.mat` = document image datasets for optical character recognition (OCR)
+* `iqa_camera.mat` = image datasets for camera capture
+* `vqa_camera.mat` = video datasets for camera capture
+* `vqa_broadcast.mat` = video datasets for broadcast
+* `diqa_ocr.mat` = document image datasets for optical character recognition
 
 These variables let you run commands on entire datasets. Each variable includes a path to the directory where the media are stored. You must download the media and **update that path**. See the [dataset structure](DatasetStructure) wiki for details.
 
