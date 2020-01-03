@@ -1,0 +1,144 @@
+# Subjective Datasets
+
+This webpage identifies image quality analysis (IQA) and video quality analysis (VQA) datasets that are particularly suited for NR metric development. Our selection criteria are:
+* All media can be downloaded royalty free for research & development purposes
+* Simulated and outdated impairments are avoided
+* Video sequences are short (e.g., 4 seconds); temporal changes in quality are avoided 
+* The dataset implements an [unrepeated scene experiment design](https://link.springer.com/article/10.1007/s41233-019-0026-4)  
+
+Load `new_nr_datasets.mat` for MATLAB variables that describe each dataset. These variables let you run commands on entire datasets. Each variable includes a path to the directory where the media are stored. You must download the media and **update that path**. See the [dataset structure](DatasetStructure) wiki for details.
+
+Most subjective test have experiment designs that split media into subcategories. For example, the CCRIQ dataset contains identical photographs rated on both an HD monitor and a 4K monitor. Each dataset's available categories are identified and numbered below. The category numbers will let you analyze an NR metric's performance for that factor. See the [dataset structure](DatasetStructure) wiki page for details.
+
+*** 
+
+# Image Quality Assessment (IQA), Camera Capture
+These datasets contain images from consumer cameras. The impairments characterize the camera capture pipeline. The mean opinion scores (MOS) are influenced by the scene composition and the photographer. Compression artifacts are typically subtle. 
+
+### **bid**
+The Blurred Image Database (BID) contains 585 photographs with camera impairments and diverse subject matter.
+* [Publication](https://ieeexplore.ieee.org/document/5492198), see section III
+* [Image Download](http://www02.smt.ufrj.br/~eduardo/ImageDatabase.htm)
+* Inexact experiment design&mdash;photographs chosen from a private collection, one DSLR 
+* Diverse subject matter 
+* MATLAB variable: bid_dataset
+    * Category 5 = blur (e.g., out-of-focus, un-blurrred, simple motion)
+
+***
+
+### **ccriq**
+The Consumer Content Resolution and Image Quality Dataset (CCRIQ) explores the relationship between camera type, scene composition, and monitor resolution. The systematic experiment design is extremely valuable for detecting NR parameter biases.
+* [Publication 1](https://www.its.bldrdoc.gov/publications/details.aspx?pub=2820)
+* [Publication 2](https://www.its.bldrdoc.gov/publications/details.aspx?pub=3172)
+* Download from the Consumer Digital Video Library (CDVL, www.cdvl.org); key word search "ccriq"
+* Rigorous experiment design&mdash;identical scene compositions photographed with multiple cameras
+* Carefully balanced subject matter
+* MATLAB variable: ccriq_dataset
+    * Category 4 = resolution (HD vs 4K)
+    * Category 5 = camera type (phone & tablet, compact, DSLR)
+    * Category 6 = lighting (full sun, indoor, dim, night)
+    * Category 7 = camera model (23 cameras)
+    * Category 8 = scene composition (18 scenes)
+
+***
+
+### **ccriq2+vime1**
+This dataset contains two sessions with different experiment designs: CCRIQ dataset 2 and Video and Image Models for consumer content Evaluation (VIME) dataset 1. Called "cv" for brevity, this small dataset compares two experiment designs for NR research.
+* Publication pending
+* Download from the Consumer Digital Video Library (CDVL, www.cdvl.org); key word search "ccriq2+viqe1"
+* Exploratory experiment design&mdash;identical scene compositions photographed with multiple cameras
+* Limited subject matter
+* MATLAB variable: cv_dataset
+    * Category 5 = scene composition (11 scenes)
+    * Category 7 = session (ccriq vs vime1)
+
+***
+
+### **cid2013**
+The Camera Image Database 2013 (CID2013) explores the relationship between camera type and scene composition.
+* [Publication](https://ieeexplore.ieee.org/document/6975172)
+* [Download](www.helsinki.fi/psychology/groups/visualcognition/)
+* Rigorous experiment design&mdash;identical scene compositions photographed with multiple cameras
+* Limited subject matter
+* MATLAB variable: cid2013_dataset
+    * Category = scene composition (8 scenes)
+
+***
+
+### **its4s2**
+The Institute for Telecommunication Sciences Four Second Dataset Two (its4s2) supplies a large variety of camera capture impairments, subject matter, and scene characteristics.
+* [Publication](https://www.its.bldrdoc.gov/publications/details.aspx?pub=3219)
+* Download from the Consumer Digital Video Library (CDVL, www.cdvl.org); key word search "its4s2"
+* Inexact experiment design&mdash;diverse selection of camera, subject matter, and camera capture impairments 
+* Diverse subject matter
+* MATLAB variable: its4s2_dataset
+    * Category 5 = camera type (phone/tablet, compact, DSLR, unknown)
+    * Category 6 = scene (29 broad categories)
+    * Category 7 = session name (14 options)
+
+***
+
+### **LIVE Public-Domain Subjective In the Wild Image Quality Challenge Database**
+Referred to as **livewild** for brevity, this dataset contains diverse photographs from mobile devices, edited to (500 x 500) pixels.
+* [Publication](http://live.ece.utexas.edu/research/ChallengeDB/index.html)
+* [Download](http://live.ece.utexas.edu/research/ChallengeDB/index.html)
+* Inexact experiment design&mdash;various mobile devices and camera capture impairments
+* Diverse subject matter
+* MATLAB variable: livewild_dataset
+    * No categories available
+
+***
+
+# Video Quality Assessment (VQA), Camera Capture
+These datasets contain videos from consumer cameras. The impairments characterize the camera capture pipeline. The MOSs are influenced by the scene composition and the videographer. Generally speaking, these datasets include all of the impairments seen in the IQA camera capture datasets, plus new impairments associated with moving video. Reduced bitrates and compression artifacts may exist, but they are not the focus of the experiment.
+
+### **its4s3**
+The its4s3 dataset contains 4 second videos depicting public safety scenarios, filmed an a variety of cameras in diverse environments that stress the camera's performance.
+* [Publication](https://www.its.bldrdoc.gov/publications/details.aspx?pub=3220)
+* Download from the Consumer Digital Video Library (CDVL, www.cdvl.org); key word search "its4s3"
+* Exploratory experiment design&mdash;professional videographers recreate common camera capture problems  
+* Diverse subject matter
+* MATLAB variable: its4s3_dataset
+    * Category 5 = camera work (9 categories like helmet camera, handheld, or drone)
+    * Category 6 = camera impairment (24 broad categories)
+    * Category 7 = session (6 public safety scenarios)
+
+***
+
+### **its4s4**
+The its4s4 dataset evaluates a single impairment: camera pans. This challenge dataset provides training data for an NR parameter for root cause analysis (RCA) that evaluates the quality of the camera's pan speed. 
+* Publication pending
+* Download from the Consumer Digital Video Library (CDVL, www.cdvl.org); key word search "its4s4"
+* Exploratory experiment design&mdash;pans edited from professional footage, plus pans over high resolution photographs
+* Diverse subject matter
+* MATLAB variable: its4s4_dataset
+    * Category 5 =  filmed vs simulated
+
+***
+
+### **konvid1k**
+The konvid1k dataset contains a large number of video sequences that include the whole spectrum of available video content and all types of distortions. 
+* [Publication1](http://database.mmsp-kn.de)
+* [Publication2](https://ieeexplore.ieee.org/document/7965673)
+* [Download](http://database.mmsp-kn.de/konvid-1k-database.html)
+* Rigorous experiment design&mdash;dataset was designed for NR metric development, using objective video selection criteria
+* Diverse subject matter 
+* MATLAB variable: konvid1k_dataset
+    * No categories available
+
+***
+
+# Video Quality Assessment (VQA), Broadcast 
+These datasets contain broadcast videos and compression bitrates suitable for broadcast applications. The cameras are typically operated by a professional videographer. When compared to the IQA and VQA camera capture datasets listed above, compression artifacts are more obvious and camera capture impairments are more subtle. 
+
+### **its4s**
+The its4s dataset contains a simplified adaptive streaming bitrate ladder. The footage was produced by professional videographers with broadcast cameras. The its4s dataset includes some low quality footage that the videographer would normally reject. 
+* [Publication](https://www.its.bldrdoc.gov/publications/details.aspx?pub=3194)
+* Download from the Consumer Digital Video Library (CDVL, www.cdvl.org); key word search "its4s"
+* Exploratory experiment design&mdash;an [unrepeated scene](https://link.springer.com/article/10.1007/s41233-019-0026-4) experiment design with related source sequences (RSRC)
+* Diverse subject matter
+* MATLAB variable: its4s_dataset
+    * Category 1 = camera capture vs compression
+    * Category 5 = video format (24fps vs 60fps)
+    * Category 6 = scene (4 broad categories that describe scene lighting) 
+    * Category 7 = system (original plus five compression bitrates)
