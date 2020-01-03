@@ -4,7 +4,10 @@ This webpage identifies image quality analysis (IQA) and video quality analysis 
 * All media can be downloaded royalty free for research & development purposes
 * Simulated and outdated impairments are avoided
 * Video sequences are short (e.g., 4 seconds); temporal changes in quality are avoided 
-* The dataset implements an [unrepeated scene experiment design](https://link.springer.com/article/10.1007/s41233-019-0026-4)  
+* The dataset implements an [unrepeated scene experiment design](https://link.springer.com/article/10.1007/s41233-019-0026-4)
+* Experiment design adheres to best practices  
+
+Datasets that fail one or more of these critera will be labeled "suboptimal." 
 
 Most subjective test have experiment designs that split media into subcategories. For example, the CCRIQ dataset contains identical photographs rated on both an HD monitor and a 4K monitor. Each dataset's available categories are identified and numbered below. The category numbers will let you analyze an NR metric's performance for that factor. See the [dataset structure](DatasetStructure) wiki page for details.
 
@@ -157,10 +160,31 @@ The its4s dataset contains a simplified adaptive streaming bitrate ladder. The f
     * Category 6 = scene (4 broad categories that describe scene lighting) 
     * Category 7 = system (original plus five compression bitrates)
 
-### **vqegHDcuts**
+### **vqegHDcuts** and **vqegHDcutsPublic**
+This faux dataset was created from the Video Quality Experts Group (VQEG) HDTV tests. To better match the optimal criteria at the top of this page, each sequence was cut whenever the content or camera motion changed. The MOS of the entire sequence was assigned to each seement, which adds error to the MOSs. Sequences containing transmission errors were omitted. 
+
+Dataset variable `vqegHDcuts_dataset` includes media that are only available to people who participated in the original VQEG HD test. Dataset variable `vqegHDcutspublic_dataset` includes only media that are publicly available. 
+* [Publication #1](https://www.its.bldrdoc.gov/vqeg/projects/hdtv/hdtv.aspx)
+* Publication #2 coming soon
+* Download individual videos from the Consumer Digital Video Library (CDVL, www.cdvl.org); key word search "vqeghd"
+* Conventional experiment design
+* Diverse subject matter
+* **Suboptimal** (scene reuse, faux MOSs)
+* MATLAB variable: vqegHDcuts_dataset (not publicly available)
+* MATLAB variable: vqegHDcutspublic_dataset
+    * Category 1 = camera capture vs compression
+    * Category 3 = codec (mpeg2, avc, or unknown)
 
 ### **AND**
-
+The AGH / NTIA / Dolby (AND) dataset was designed to evaluate experiment designs with unrepeated scenes. This dataset contains MPEG2, AVC, and HEVC encodings, each at three different bitrates.
+* [Publication](https://link.springer.com/article/10.1007/s41233-019-0026-4)
+* **Available Soon** 
+* Exploratory experiment design
+* Diverse subject matter
+* **Suboptimal** (8 second sequences)
+* MATLAB variable: and_dataset
+    * Category 1 = camera capture vs compression
+    * Category 6 = codec and bitrate 
 
 ***
 
@@ -171,11 +195,12 @@ These datasets contain photographs of documents. MOSs are inferred from optical 
 
 ### **DIQA**
 The document image quality analysis (DIQA) dataset contains photographs of documents. Simulated MOSs are calculated by comparing the truth data (actual text) with text produced by OCR algorithms. Three versions of this dataset are available, from each of three different OCR algorithms.
-* [Publication]()
-* Download from 
+* [Publication and Media](https://lampsrv02.umiacs.umd.edu/projdb/project.php?id=73)
 * Rigorous experiment design—identical document photographed repeatedly
 * Black text on white paper, surface occasionally visible in the background
 * MATLAB variable: **diqaF_dataset** = FineReader OCR
 * MATLAB variable: **diqaO_dataset** = Omni OCR
 * MATLAB variable: **diqaT_dataset** = Tesseract OCR
     * Category 5 = scene (25 documents) 
+
+**Warning** after downloading Part1 and Part2, the images must be renamed and moved into a single directory with script `rename_DIQA.m`. 
