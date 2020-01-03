@@ -7,7 +7,7 @@ This webpage identifies image quality analysis (IQA) and video quality analysis 
 * The dataset implements an [unrepeated scene experiment design](https://link.springer.com/article/10.1007/s41233-019-0026-4)
 * Experiment design adheres to best practices  
 
-Datasets that fail one or more of these critera will be labeled **"suboptimal**." 
+Datasets that fail one or more of these critera will be labeled **suboptimal**. 
 
 Most subjective test have experiment designs that split media into subcategories. For example, the CCRIQ dataset contains identical photographs rated on both an HD monitor and a 4K monitor. Each dataset's available categories are identified and numbered below. The category numbers will let you analyze an NR metric's performance for that factor. See the [dataset structure](DatasetStructure) wiki page for details.
 
@@ -138,6 +138,7 @@ The konvid1k dataset contains a large number of video sequences that include the
 * [Download](http://database.mmsp-kn.de/konvid-1k-database.html)
 * Rigorous experiment design&mdash;dataset was designed for NR metric development, using objective video selection criteria
 * Diverse subject matter 
+* Suboptimal (sequences contain temporal changes in quality)
 * MATLAB variable: konvid1k_dataset
     * No categories available
 
@@ -178,10 +179,10 @@ Dataset variable `vqegHDcuts_dataset` includes media that are only available to 
 ### **AND**
 The AGH / NTIA / Dolby (AND) dataset was designed to evaluate experiment designs with unrepeated scenes. This dataset contains MPEG2, AVC, and HEVC encodings, each at three different bitrates.
 * [Publication](https://link.springer.com/article/10.1007/s41233-019-0026-4)
-* **Available Soon** 
+* **Download available Soon** 
 * Exploratory experiment design
 * Diverse subject matter
-* **Suboptimal** (8 second sequences)
+* **Suboptimal** (temporal changes in quality)
 * MATLAB variable: and_dataset
     * Category 1 = camera capture vs compression
     * Category 6 = codec and bitrate 
