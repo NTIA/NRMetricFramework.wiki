@@ -15,7 +15,7 @@ Most subjective test have experiment designs that split media into subcategories
 The following MAT files contain MATLAB variables that describe datasets. Scroll down for descriptions of these datasets.
 * `iqa_camera.mat` = image datasets for camera capture
 * `vqa_camera.mat` = video datasets for camera capture
-* `vqa_broadcast.mat` = video datasets for broadcast
+* `vqa_broadcast.mat` = video datasets for broadcast applications
 * `diqa_ocr.mat` = document image datasets for optical character recognition
 
 These variables let you run commands on entire datasets. Each variable includes a path to the directory where the media are stored. You must download the media and **update that path**. See the [dataset structure](DatasetStructure) wiki for details.
@@ -143,7 +143,7 @@ The konvid1k dataset contains a large number of video sequences that include the
 
 ***
 
-# Video Quality Assessment (VQA), Broadcast 
+# Video Quality Assessment (VQA), Broadcast Applications
 These datasets contain broadcast videos and compression bitrates suitable for broadcast applications. The cameras are typically operated by a professional videographer. When compared to the IQA and VQA camera capture datasets listed above, compression artifacts are more obvious and camera capture impairments are more subtle. 
 
 **Load** `vqa_broadcast.mat` for [dataset structure](DatasetStructure) variables
