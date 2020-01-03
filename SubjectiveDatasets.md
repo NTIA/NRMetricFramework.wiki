@@ -7,7 +7,7 @@ This webpage identifies image quality analysis (IQA) and video quality analysis 
 * The dataset implements an [unrepeated scene experiment design](https://link.springer.com/article/10.1007/s41233-019-0026-4)
 * Experiment design adheres to best practices  
 
-Datasets that fail one or more of these critera will be labeled "suboptimal." 
+Datasets that fail one or more of these critera will be labeled **"suboptimal**." 
 
 Most subjective test have experiment designs that split media into subcategories. For example, the CCRIQ dataset contains identical photographs rated on both an HD monitor and a 4K monitor. Each dataset's available categories are identified and numbered below. The category numbers will let you analyze an NR metric's performance for that factor. See the [dataset structure](DatasetStructure) wiki page for details.
 
