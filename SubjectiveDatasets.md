@@ -6,14 +6,24 @@ This webpage identifies image quality analysis (IQA) and video quality analysis 
 * Video sequences are short (e.g., 4 seconds); temporal changes in quality are avoided 
 * The dataset implements an [unrepeated scene experiment design](https://link.springer.com/article/10.1007/s41233-019-0026-4)  
 
-Load `new_nr_datasets.mat` for MATLAB variables that describe each dataset. These variables let you run commands on entire datasets. Each variable includes a path to the directory where the media are stored. You must download the media and **update that path**. See the [dataset structure](DatasetStructure) wiki for details.
-
 Most subjective test have experiment designs that split media into subcategories. For example, the CCRIQ dataset contains identical photographs rated on both an HD monitor and a 4K monitor. Each dataset's available categories are identified and numbered below. The category numbers will let you analyze an NR metric's performance for that factor. See the [dataset structure](DatasetStructure) wiki page for details.
+
+## Dataset Variables
+
+The following MAT files contain MATLAB variables that describe datasets. Scroll down for descriptions of these datasets.
+* `iqa_camera.mat` = image datasets for camera capture: bid, ccriq, cv, cid2013, its4s2, livewild
+* `vqa_camera.mat` = video datasets for camera capture: its4s3, its4s4, konvid1k
+* `vqa_broadcast.mat` = video datasets for broadcast: its4s vqegHDcuts, AND
+* `diqa_ocr.mat` = document image datasets for optical character recognition (OCR)
+
+These variables let you run commands on entire datasets. Each variable includes a path to the directory where the media are stored. You must download the media and **update that path**. See the [dataset structure](DatasetStructure) wiki for details.
 
 *** 
 
 # Image Quality Assessment (IQA), Camera Capture
 These datasets contain images from consumer cameras. The impairments characterize the camera capture pipeline. The mean opinion scores (MOS) are influenced by the scene composition and the photographer. Compression artifacts are typically subtle. 
+
+**Load** `iqa_camera.mat` for [dataset structure](DatasetStructure) variables
 
 ### **bid**
 The Blurred Image Database (BID) contains 585 photographs with camera impairments and diverse subject matter.
@@ -92,6 +102,8 @@ Referred to as **livewild** for brevity, this dataset contains diverse photograp
 # Video Quality Assessment (VQA), Camera Capture
 These datasets contain videos from consumer cameras. The impairments characterize the camera capture pipeline. The MOSs are influenced by the scene composition and the videographer. Generally speaking, these datasets include all of the impairments seen in the IQA camera capture datasets, plus new impairments associated with moving video. Reduced bitrates and compression artifacts may exist, but they are not the focus of the experiment.
 
+**Load** `vqa_camera.mat` for [dataset structure](DatasetStructure) variables
+
 ### **its4s3**
 The its4s3 dataset contains 4 second videos depicting public safety scenarios, filmed an a variety of cameras in diverse environments that stress the camera's performance.
 * [Publication](https://www.its.bldrdoc.gov/publications/details.aspx?pub=3220)
@@ -131,6 +143,8 @@ The konvid1k dataset contains a large number of video sequences that include the
 # Video Quality Assessment (VQA), Broadcast 
 These datasets contain broadcast videos and compression bitrates suitable for broadcast applications. The cameras are typically operated by a professional videographer. When compared to the IQA and VQA camera capture datasets listed above, compression artifacts are more obvious and camera capture impairments are more subtle. 
 
+**Load** `vqa_broadcast.mat` for [dataset structure](DatasetStructure) variables
+
 ### **its4s**
 The its4s dataset contains a simplified adaptive streaming bitrate ladder. The footage was produced by professional videographers with broadcast cameras. The its4s dataset includes some low quality footage that the videographer would normally reject. 
 * [Publication](https://www.its.bldrdoc.gov/publications/details.aspx?pub=3194)
@@ -142,3 +156,26 @@ The its4s dataset contains a simplified adaptive streaming bitrate ladder. The f
     * Category 5 = video format (24fps vs 60fps)
     * Category 6 = scene (4 broad categories that describe scene lighting) 
     * Category 7 = system (original plus five compression bitrates)
+
+### **vqegHDcuts**
+
+### **AND**
+
+
+***
+
+# Document Image Quality Assessment (DIQA) for Optical Character Recognition (OCR) 
+These datasets contain photographs of documents. MOSs are inferred from optical character recognition (OCR) success rates. These faux MOSs are insensitive to some impairments. 
+
+**Load** `diqa_ocr.mat` for [dataset structure](DatasetStructure) variables
+
+### **DIQA**
+The document image quality analysis (DIQA) dataset contains photographs of documents. Simulated MOSs are calculated by comparing the truth data (actual text) with text produced by OCR algorithms. Three versions of this dataset are available, from each of three different OCR algorithms.
+* [Publication]()
+* Download from 
+* Rigorous experiment design—identical document photographed repeatedly
+* Black text on white paper, surface occasionally visible in the background
+* MATLAB variable: **diqaF_dataset** = FineReader OCR
+* MATLAB variable: **diqaO_dataset** = Omni OCR
+* MATLAB variable: **diqaT_dataset** = Tesseract OCR
+    * Category 5 = scene (25 documents) 
