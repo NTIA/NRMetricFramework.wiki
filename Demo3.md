@@ -9,7 +9,7 @@ This wiki page demonstrates workflow options to train an NR metric:
 
 ## Preliminaries
 
-This demo assumes that you have already gone through [Demo #1](Demo1UnsharpForProgrammers) and calculated several parameters that you'd like to use to generate a metric. In general, it is easier to have all parameters loaded into the workspace before starting. See [Demo #1](Demo1) for **definitions**.
+This demo assumes that you have already gone through [Demo #1](Demo1) and calculated several parameters that you'd like to use to generate a metric. In general, it is easier to have all parameters loaded into the workspace before starting. See [Demo #1](Demo1) for **definitions**.
 
 The NR parameters for this demo are available in `demo2.zip`, which should be unzipped into directory `C:\nr_data\`. The NR features are not provided, for space considerations. 
 
