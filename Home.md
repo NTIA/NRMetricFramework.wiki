@@ -6,11 +6,9 @@ This wiki provides function documentation for the NRMetricFramework GitHub repos
 
 ## Overview
 
-**No-reference (NR) metrics** are algorithms that predict the quality of an image or video, using only the pixel values. 
+**No-reference (NR) metrics** are algorithms that predict the quality of an image or video, using only the pixel values. This repository takes an inclusive philosophy. We want to also support metrics that analyze some information from **compressed bit-streams**, but the necessary support functions are not yet implemented.
 
-The intention of repository is to take a more inclusive philosophy and also support metrics that analyze some information from **compressed bit-streams**. However, the necessary support functions are not yet implemented.
-
-This repository does not contain image quality analysis (IQA) and video quality analysis (VQA) datasets. See the [subjective datasets](SubjectiveDatasets) wiki page for information on where to download suitable datasets.
+This repository does not contain images and videos. See the [subjective datasets](SubjectiveDatasets) wiki page for information on where to download suitable datasets.
 
 ## Example Workflow
 
