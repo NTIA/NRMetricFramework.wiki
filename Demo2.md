@@ -10,7 +10,7 @@ This demo assumes that you have already gone through [Demo #1](Demo1UnsharpForPr
 
 ## No-Reference Feature Function Syntax
 
-The full specification of a NRFF is given in [calculate_features](CalculateFeatures). NRFFs are intended to be used in conjunction with [calculate_features](CalculateFeatures). Basically, the following function calls must be implemented:
+The full specification of a NRFF is given in [calculate_NRpars](CalculateNRpars). NRFFs are intended to be used in conjunction with [calculate_NRpars](CalculateNRpars). Basically, the following function calls must be implemented:
 
 ```matlab
    [feature_group]     = feature_function('group')
@@ -38,7 +38,7 @@ As a trivial example:
     data = 'test';
 ```
 
-The 'group' flag returns a name (string) that is used to organize the NR features and NR parameters calculated by this NRFF. The 'group' string is very important and must be unique, because [calculate_features.m](CalculateFeatures) uses the `group` string for its directory naming convention. 
+The 'group' flag returns a name (string) that is used to organize the NR features and NR parameters calculated by this NRFF. The 'group' string is very important and must be unique, because [calculate_NRpars.m](CalculateNRpars) uses the `group` string for its directory naming convention. 
 Avoid white space and slashes. 
 
 There is no particular formatting required aside from user preference.
@@ -51,7 +51,7 @@ There is no particular formatting required aside from user preference.
 ```
 
 The 'feature_names' flag returns a cell array. Each cell contains the name of one NR feature calculated by this function. 
-The NR feature name strings are very important and must be unique, because [calculate_features.m](CalculateFeatures) use these strings in its directory naming convention. 
+The NR feature name strings are very important and must be unique, because [calculate_NRpars.m](CalculateNRpars) use these strings in its directory naming convention. 
 
 ### Parameter Names
 ```matlab
@@ -68,7 +68,7 @@ The 'parameter_names' flag returns a cell array. Each cell contains the name of 
  data = true;
 ```    
 
-This boolean flag tells [calculate_features.m](CalculateFeatures) whether or not the features are calculated on the luma plane only (true) or if the calculations require color information (false)
+This boolean flag tells [calculate_NRpars.m](CalculateNRpars) whether or not the features are calculated on the luma plane only (true) or if the calculations require color information (false)
 
 ### Read Mode
 ```matlab 
@@ -126,7 +126,7 @@ elseif strcmp(mode, 'pars')
     end    
 ```
 In this segment, we calculate the actual NR parameters. In this case, we note that our
-input will be provided to the function via [calculate_features](CalculateFeatures). We
+input will be provided to the function via [calculate_NRpars](CalculateNRpars). We
 assume that the features are appropriately calculated and then run some sort of aggregation
 across a feature to get one parameter per feature per media. If there are 2 features for each
 frame, then the entire video will have 2 parameters.

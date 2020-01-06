@@ -1,12 +1,12 @@
-# MATLAB function `calculate_features.m`
+# MATLAB function `calculate_NRpars.m`
  
 ```
 Inline Documentation:
 
- CALCULATE_FEATURES
+ CALCULATE_NRPARS
    Support tool to calculate a NR feature on all videos or images in a dataset.
  SYNTAX
-   [NRpars] = calculate_features(nr_dataset, ...
+   [NRpars] = calculate_NRpars(nr_dataset, ...
        feature_base_dir, parallel_mode, feature_function);
  SEMANTICS
    This function provides all support tools needed to calculate
@@ -51,7 +51,7 @@ Calculate Features has several paths of execution depending on the flags given t
 ***
 
 ## NR Feature Function Interface
-Function `calculate_features.m` takes as an input parameter a function that calculates a set of NR features and NR parameters. That function, assigned to input parameter `feature_function` must have the following interface. See [Demo #2](Demo2) for an example. 
+Function `calculate_NRpars.m` takes as an input parameter a function that calculates a set of NR features and NR parameters. That function, assigned to input parameter `feature_function` must have the following interface. See [Demo #2](Demo2) for an example. 
 
 ```matlab
 FEATURE_FUNCTION

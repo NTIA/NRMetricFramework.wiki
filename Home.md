@@ -10,26 +10,6 @@ This wiki provides function documentation for the NRMetricFramework GitHub repos
 
 This repository does not contain images and videos. See the [subjective datasets](SubjectiveDatasets) wiki page for information on where to download suitable datasets.
 
-## Example Workflow
-
-The main functions that the general end-user will be concerned with are **import_dataset.m**, **export_dataset.m**, **calculate_features**, and **calculate_metric**.
-
-As an example of a general front-to-back workflow, starting from raw-data to metric, would look something like this:
-```
-% load variables that describe datasets (e.g., ccriq_dataset)
->> load new_nr_dataset.mat
->> base_dir = 'C:\nr_data\';
-% calculate features
->> [NR_pars] = calculate_features(ccriq_dataset, base_dir, 'none', @nrff_unsharp);
-% analyze the data
->> analyze_NRpars(ccriq_dataset, base_dir, @nrff_unsharp);
-% fit a metric to the subjective data
->> pending_calc_struct = load_pending_metric_struct(data_set, NR_pars, 'mlr', true, ["PrimaryMean"]);
->> metric_struct = calculate_metric(pending_calc_struct, true);
-```
-
-For a more detailed tutorial, see [Demo #1](Demo1), [Demo #2](Demo2), and [Demo #3](Demo3).
-
 ## Tutorials / Demos 
 - [Demo #1](Demo1) — get started
 - [Demo #1 Elaborated](Demo1Elaborated) — with extra information for programmers
@@ -37,21 +17,17 @@ For a more detailed tutorial, see [Demo #1](Demo1), [Demo #2](Demo2), and [Demo 
 - [Demo #3](Demo3) — train NR metrics
 
 ## References
-- [Dataset Structure](DatasetStructure)
-- [License](License)
-- [NR Metrics and RCA](NRMetrics) currently availalbe
-- [Publications](Publications)
-- [Subjective Datasets](SubjectiveDatasets)
-- [Wishlist](Wishlist)
+- [Dataset Structure](DatasetStructure) — variables that describe subjective datasets
+- [License](License) — software disclaimer / release 
+- [List of Metrics](ListMetrics) — list of NR metrics in this repository
+- [Publications](Publications) — papers that describe this repository 
+- [Subjective Datasets](SubjectiveDatasets) — list of subjective datasets for no reference metric research
+- [Wishlist](Wishlist) — future capabilities
 
 ## Main Functions
-- [import_dataset.m](ImportDataset)
-- [calculate_features.m](CalculateFeatures)
-- [load_pending_metric_struct.m](LoadPendingMetricStruct)
-- [calculate_metric.m](CalculateMetric)
-
-## Functions for Analysis
 - [analyze_NRpars.m](AnalyzeNRpars)
+- [import_dataset.m](ImportDataset)
+- [calculate_NRpars.m](CalculateNRpars)
 - [compromise_NRpars.m](CompromiseNRpars)
 
 ## Exporting Functions
@@ -66,8 +42,8 @@ For a more detailed tutorial, see [Demo #1](Demo1), [Demo #2](Demo2), and [Demo 
 - write_avi.m — write a video to an uncompressed AVI file
 
 ## Image Processing Functions
-- display_color_xyt.m — display YCbCr (or YUV) image, pixel-for-pixel
-- display_xyt.m — display luma (Y) image, pixel-for-pixel
+- display_color_xyt.m — display YCbCr (or YUV) image
+- display_xyt.m — display luma (Y) image
 - [divide_100_blocks.m](Divide100Blocks)
 - filter_sobel.m — Sobel filter
 - filter_si_hv_adapt.m — large edge [spatial information (SI) filter](https://www.its.bldrdoc.gov/resources/video-quality-research/guides-and-tutorials/spatial-information-si-filter.aspx)
