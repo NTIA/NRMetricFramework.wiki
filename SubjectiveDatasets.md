@@ -166,7 +166,7 @@ This faux dataset was created from the Video Quality Experts Group (VQEG) HDTV t
 
 Dataset variable `vqegHDcuts_dataset` includes media that are only available to people who participated in the original VQEG HD test. Dataset variable `vqegHDcutspublic_dataset` includes only media that are publicly available. 
 * [Publication #1](https://www.its.bldrdoc.gov/vqeg/projects/hdtv/hdtv.aspx)
-* Publication #2 coming soon
+* Publication #2 **coming soon**
 * Download individual videos from the Consumer Digital Video Library (CDVL, www.cdvl.org); key word search "vqeghd"
 * Conventional experiment design
 * Diverse subject matter
