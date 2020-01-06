@@ -9,7 +9,7 @@ Inline Documentation:
 
  SEMANTICS
 
-   Export [dataset structure](DatasetStructure) `nr_dataset` to MS-Excel file `filename`
+   Export dataset structure `nr_dataset` to MS-Excel file `filename`
    Intended to help the user easily review and understand the dataset categories
    If `nr_dataset` is empty (i.e., []), export an empty dataset.
 ```
@@ -25,7 +25,7 @@ This function is more or less intended for end-users who prefer excel to view an
 * _Cateogry_list_ = unique values available for each category
 * _Category_ = all 8 category values for for each media
 
-On each page except for _Category_list_, the first row contains field names within the [dataset structure](wiki/DatasetStructure).
+On each page except for _Category_list_, the first row contains field names within the [dataset structure](DatasetStructure).
 
 ## Details
 
