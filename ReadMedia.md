@@ -33,7 +33,7 @@ SEMANTICS
 ```
 ## Usage
 
-This code combines reading images and videos with standard pre-processing specified in a [dataset structure](wiki/DatasetStructure.md). This code is intended to be called by [calculate_features](wiki/CalculateFeatures.md).
+This code combines reading images and videos with standard pre-processing specified in a [dataset structure](DatasetStructure). This code is intended to be called by [calculate_NRpars](CalculateNRpars).
 
 ## Details
 
