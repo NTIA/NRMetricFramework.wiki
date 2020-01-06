@@ -14,18 +14,19 @@ This demo is intended for programmers who want to understand implementation deta
 * **NR metrics** predict overall quality, usually MOS.
 * **No Reference Feature Functions (NRFF)** calculate a **group** of related NR features and NR parameters.
 
-See the 2020 HVEI paper ["Open Software Framework for Collaborative Development of No Reference Image and Video Quality Metrics"](Publications) to learn why RCA is critical and how to develop NR features and NR parameters.
+See ["Open Software Framework for Collaborative Development of No Reference Image and Video Quality Metrics"](Publications) to learn why RCA is critical and how to develop NR features and NR parameters.
 
 ## Step 1. Organize Training Data
 
 Download the [subjective dataset](SubjectiveDatasets) CCRIQ. This dataset's rigorous test design will provide insights when we analyze our NR parameter.
 
-Load `new_nr_datasets.mat` to access the [dataset structure](DatasetStructure) that describes the CCRIQ dataset: `ccriq_dataset`. Update the path to match the CCRIQ media directory. Note the CCRIQ dataset is only one among several datasets that are included in new_nr_datasets.mat.  
+Load `iqa_camera.mat` to access the [dataset structure](DatasetStructure) that describes the CCRIQ dataset: `ccriq_dataset`. Update the path to match the CCRIQ media directory. Note the CCRIQ dataset is only one among several datasets that are included in iqa_camera.mat.  
 
 ```matlab
->> load new_nr_datasets.mat;
+>> clear;
+>> load iqa_camera.mat;
 >> ccriq_dataset.path = 'C:\nr_datasets\ccriq\';
->> save new_nr_datasets.mat *_dataset;
+>> save iqa_camera.mat *_dataset;
 ```
 
 ## Step 2. Calculate NR Features and NR Parameters
