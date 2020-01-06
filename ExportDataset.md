@@ -15,7 +15,7 @@ Inline Documentation:
 ```
 ## Usage
 
-This function is more or less intended for end-users who prefer excel to view and manipulate data. The code calls matlab's xlswrite function to write the [dataset structure](wiki/DatasetStructure) to an excel file. Data is written on several sheets: 
+This function is more or less intended for end-users who prefer excel to view and manipulate data. The code calls matlab's xlswrite function to write the [dataset structure](DatasetStructure) to an excel file. Data is written on several sheets: 
 
 * _Dataset_ = A high level summary of the whole test 
 * _Format_ = file format information for each media 
@@ -29,7 +29,7 @@ On each page except for _Category_list_, the first row contains field names with
 
 ## Details
 
-We note that the end user must supply `nr_dataset`, a variable that conforms to the [dataset structure](wiki/DatasetStructure). This structure is created by [import_dataset](ImportDatset). That wiki page also describes the intended workflow for creating dataset structures. `filename` is the name of the file we're writing the excel file to. There are no checks for if the file already exists or not. 
+We note that the end user must supply `nr_dataset`, a variable that conforms to the [dataset structure](DatasetStructure). This structure is created by [import_dataset](ImportDatset). That wiki page also describes the intended workflow for creating dataset structures. `filename` is the name of the file we're writing the excel file to. There are no checks for if the file already exists or not. 
 
 In general, the code proceeds as follows:
 
@@ -38,4 +38,4 @@ Create a Matlab Cell Array and initialize the first row of the cell array to be 
 Several such such cell arrays are created, and then written in separate sheets in the excel file. 
 Care must be taken to retain the format of the Excel spreadsheet.
 
-See also [import_dataset](wiki/ImportDatset).
+See also [import_dataset](ImportDatset).
