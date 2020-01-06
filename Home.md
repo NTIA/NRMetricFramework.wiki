@@ -1,4 +1,4 @@
-Welcome to the NRMetricFramework wiki!
+Welcome to the NRmetric wiki!
 
 NRmetric is an open software framework for collaborative development of No Reference (NR) metrics for Image Quality Analysis (IQA) and Video Quality Analysis (VQA). This framework includes the support tools necessary to begin research and avoid common mistakes. The vision is a series of NR-VQA metrics that build upon each other to industry requirements for scope, accuracy, and capability.
 
@@ -30,13 +30,13 @@ As an example of a general front-to-back workflow, starting from raw-data to met
 >> metric_struct = calculate_metric(pending_calc_struct, true);
 ```
 
-For a more detailed tutorial, see [Demo #1](Demo1), [Demo #2](Demo2), and [Demo](Demo3).
+For a more detailed tutorial, see [Demo #1](Demo1), [Demo #2](Demo2), and [Demo #3](Demo3).
 
 ## Tutorials / Demos 
-- [Demo #1](Demo1) â€” get started
-- [Demo #1 Elaborated](Demo1Elaborated) â€” with extra information for programmers
-- [Demo #2](Demo2) â€” code NR parameters
-- [Demo #3](Demo3) â€” train NR metrics
+- [Demo #1](Demo1) — get started
+- [Demo #1 Elaborated](Demo1Elaborated) — with extra information for programmers
+- [Demo #2](Demo2) — code NR parameters
+- [Demo #3](Demo3) — train NR metrics
 
 ## References
 - [Dataset Structure](DatasetStructure)
@@ -47,34 +47,34 @@ For a more detailed tutorial, see [Demo #1](Demo1), [Demo #2](Demo2), and [Demo]
 - [Wishlist](Wishlist)
 
 ## Main Functions
-- [import_dataset.m](ImportDataset#user-content-matlab-function-import_datasetm)
-- [calculate_features.m](CalculateFeatures#user-content-matlab-function-calculate_features)
+- [import_dataset.m](ImportDataset)
+- [calculate_features.m](CalculateFeatures)
 - [load_pending_metric_struct.m](LoadPendingMetricStruct)
-- [calculate_metric.m](CalculateMetric#user-content-matlab-function-calculate_metricm)
+- [calculate_metric.m](CalculateMetric)
 
 ## Functions for Analysis
-- [analyze_NRpars.m](AnalyzeNRpars#user-content-matlab-function-analyze_nrparsm)
-- [compromise_NRpars.m](CompromiseNRpars#user-content-matlab-function-compromise_nrpars)
+- [analyze_NRpars.m](AnalyzeNRpars)
+- [compromise_NRpars.m](CompromiseNRpars)
 
 ## Exporting Functions
-- [export_dataset.m](ExportDataset#user-content-matlab-function-export_datasetm)
-- [paramToMatrix.m](ParamToMatrix#user-content-matlab-function-paramtomatrixm)
+- [export_dataset.m](ExportDataset)
+- [paramToMatrix.m](ParamToMatrix)
 
 ## Media Read, Write, and Color Space Conversion
 - [convert_media.m](ConvertMedia)
 - [read_avi.m](ReadAvi)
 - [read_media.m](ReadMedia)
 - [rgb2ycbcr_double.m](rgb2ycbcr_double)
-- write_avi.m â€” write a video to an uncompressed AVI file
+- write_avi.m — write a video to an uncompressed AVI file
 
 ## Image Processing Functions
-- display_color_xyt.m â€” display YCbCr (or YUV) image, pixel-for-pixel
-- display_xyt.m â€” display luma (Y) image, pixel-for-pixel
+- display_color_xyt.m — display YCbCr (or YUV) image, pixel-for-pixel
+- display_xyt.m — display luma (Y) image, pixel-for-pixel
 - [divide_100_blocks.m](Divide100Blocks)
-- filter_sobel.m â€” Sobel filter
-- filter_si_hv_adapt.m â€” large edge [spatial information (SI) filter](https://www.its.bldrdoc.gov/resources/video-quality-research/guides-and-tutorials/spatial-information-si-filter.aspx)
-- filter_smooth.m â€” bandpass filter with characteristics similar to SI filter used by filter_si_hv_adapt.m
-- image_scale.m â€” scale image to monitor used during subjective test
+- filter_sobel.m — Sobel filter
+- filter_si_hv_adapt.m — large edge [spatial information (SI) filter](https://www.its.bldrdoc.gov/resources/video-quality-research/guides-and-tutorials/spatial-information-si-filter.aspx)
+- filter_smooth.m — bandpass filter with characteristics similar to SI filter used by filter_si_hv_adapt.m
+- image_scale.m — scale image to monitor used during subjective test
 - [st_statistic.m](STstatistic)
 - [valid_region_search_nosafety.m](ValidRegionSearchNoSafety)
 
