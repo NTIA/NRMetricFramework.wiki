@@ -202,7 +202,7 @@ This repository offers a research platform. We assume that, once a metric is dev
 The NRFF format is not optimal for this purpose, because the NR features and NR parameters must be re-calculated.
 
 This workflow offers an alternative: a function that computes a specific, known NR metric from NR parameters.
-Our goal is a function that is compatible ompatible with the no reference feature function (NRFF) specifications used by [calculate_NRpars.m](CalculateNRpars), [analyze_NRpars.m](AnalyzeNRpars), [compromise_NRpars.m](CompromiseNRpars) and [calculate_metric.m](CalculateMetric).
+Our goal is a function that is compatible ompatible with the no reference feature function (NRFF) specifications used by [analyze_NRpars.m](AnalyzeNRpars), [calculate_NRpars.m](CalculateNRpars), and [compromise_NRpars.m](CompromiseNRpars).
 
 Of the many NRFF function call options, a metric function only needs two:
 * 'group'
