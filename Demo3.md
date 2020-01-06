@@ -1,12 +1,11 @@
 # Demo 3: Export Parameters, Calculating Metrics
 
-This wiki page demonstrates five workflow options to train an NR metric:
+This wiki page demonstrates workflow options to train an NR metric:
 
 * **Option 1:** export data to simple MATLAB variables (matrices)
 * **Option 2:** export data to a spreadsheet
-* **Option 3:** multiple linear or logistic regression using [calculate_metric.m](CalculateMetric) 
-* **Option 4:** understand dataset differences using [compromise_NRpars.m](CompromiseNRpars)
-* **Option 5:** implement a specific metric, as per [metric_sawatch.m](MetricSawatch) 
+* **Option 3:** understand dataset differences using [compromise_NRpars.m](CompromiseNRpars)
+* **Option 4:** implement a specific metric, as per [metric_sawatch.m](MetricSawatch) 
 
 ## Preliminaries
 
@@ -21,12 +20,12 @@ Let us begin by calculating two parameters for the CCRIQ dataset. We will use **
 ```matlab
 >> load new_nr_datasets.mat;
 >> base_dir = 'C:\nr_data\';
->> [NR_pars_panIPS] = calculate_features(ccriq_dataset, base_dir, 'none', @nrff_panIPS);
->> [NR_pars_unsharp] = calculate_features(ccriq_dataset, base_dir, 'none', @nrff_unsharp);
+>> [NR_pars_panIPS] = calculate_NRpars(ccriq_dataset, base_dir, 'none', @nrff_panIPS);
+>> [NR_pars_unsharp] = calculate_NRpars(ccriq_dataset, base_dir, 'none', @nrff_unsharp);
 ```
 
 Alternatively, unzip the contents of `demo1.zip` and `demo2.zip` into directory `C:\nr_data\`. 
-The important thing is to have parameters calculated that strictly adhere to the format specified in [calculate_features.m](CalculateFeatures). If the parameters have already been calculated, `calculate_features.m` will load the data and return quickly. 
+The important thing is to have parameters calculated that strictly adhere to the format specified in [calculate_NRpars.m](CalculateNRpars). If the parameters have already been calculated, `calculate_NRpars.m` will load the data and return quickly. 
 
 Function [paramtomatrix](ParamToMatrix) exports parameter data into an Excel or CSV file. This is the recommended method for building metrics in MATLAB. 
 
@@ -55,25 +54,7 @@ where:
 * `ytest` contains subjective data for all verification media
 Note that these variables lack parameter name labels. Consult the CSV or Excel file for that information (see above).
 
-## Option 3. Multiple Linear or Logistic Regression Using Calculate Metric
-
-Functions [calculate_metric.m](CalculateMetric) and [load_pending_metric_struct](LoadPendingMetricStruct) work together to provide support for metric building. `load_pending_metric_struct` performs input validation on various components required to build a metric. `calculate_metric` takes the output of `load_pending_metric_struct` and calculates a metric
-These functions provided an easy way to pass NR parameters into the various metric building functions provided by MATLAB. 
-
-```matlab
->> [NR_pars_unsharp] = calculate_features(ccriq_dataset, base_dir, 'none', @nrff_unsharp);
->> [NR_pars_ae] = calculate_features(ccriq_dataset, base_dir, 'none', @nrff_auto_enhancement);
->> pending_calc_struct = load_pending_metric_struct(ccriq_dataset, [NR_pars_unsharp, NR_pars_ae], 'mlr', ["unsharp", "white level"]);
->> metric_struct = calculate_metric(pending_calc_struct);
-```
-
-Note that the input argument `["unsharp", "white level"]` is the list of NR parameters, identified by name. To easily discover what NR parameters are available, use function `analyze_NRpars.m`.
-```
->> analyze_NRpars(ccriq_dataset, base_dir, @nrff_unsharp)
->> analyze_NRpars(ccriq_dataset, base_dir, @nrff_auto_enhancement)
-```
-
-## Option 4. Evaluate Dataset Differences for Optimal Compromises
+## Option 3. Evaluate Dataset Differences for Optimal Compromises
 
 Function [compromise_NRpars.m](CompromiseNRpars) provides insights into interactions between [subjective datasets](SubjectiveDatasets), NR parameter weights, and the overall performance of an NR metric built from those NR parameters. 
 Let us build linear metrics using two parameters:
@@ -215,13 +196,13 @@ average          corr =  0.54  rmse =  0.67
 pooled           corr =  0.08  rmse =  0.83  percentiles [ 0.09, 2.70, 2.97, 3.15, 3.69]
 ```
 
-## Option 5: Implement a NR Metric
+## Option 4: Implement a NR Metric
 
 This repository offers a research platform. We assume that, once a metric is developed, it will be coded in a different language for distribution to users. However, there is also a need to feed the NR metric into future research. 
 The NRFF format is not optimal for this purpose, because the NR features and NR parameters must be re-calculated.
 
 This workflow offers an alternative: a function that computes a specific, known NR metric from NR parameters.
-Our goal is a function that is compatible ompatible with the no reference feature function (NRFF) specifications used by [calculate_features.m](CalculateFeatures), [analyze_NRpars.m](AnalyzeNRpars), [compromise_NRpars.m](CompromiseNRpars) and [calculate_metric.m](CalculateMetric).
+Our goal is a function that is compatible ompatible with the no reference feature function (NRFF) specifications used by [calculate_NRpars.m](CalculateNRpars), [analyze_NRpars.m](AnalyzeNRpars), [compromise_NRpars.m](CompromiseNRpars) and [calculate_metric.m](CalculateMetric).
 
 Of the many NRFF function call options, a metric function only needs two:
 * 'group'
@@ -258,5 +239,5 @@ The 'compose' option calculates the NR metric from already calculated NR paramet
 >> metric_sawatch('compose', ccriq_dataset, base_dir);
 ```
 
-The [metric_sawatch.m](MetricSawatch) code uses [calculate_features.m](CalculateFeatures) to load the features for each dataset in turn.  
+The [metric_sawatch.m](MetricSawatch) code uses [calculate_NRpars.m](CalculateNRpars) to load the features for each dataset in turn.  
 The NR parameter and NR metric data are saved by dataset to "C:\nr_data\group_sawatch\" as explained in [Demo #1](Demo1). 
