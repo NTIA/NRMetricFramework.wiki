@@ -174,7 +174,7 @@ Mathematically, averaging Pearson correlation values is questionable, but the in
 
 Statistics after the label **pooled** are computed on all datasets media pooled together. 
 This data is even more questionable and these statistics must be used with caution. Errors of unknown magnitude impact pooled dataset MOSs. As this repository is first released, individual dataset MOSs are pooled without rescaling to compensate for differences between experiments.
-[Objective methods](https://www.its.bldrdoc.gov/resources/video-quality-research/inlsa.aspx) for correcting this problem will require more accurate NR parameters and NR metrics than currently exist.
+Objective methods to correct this problem, like the [Iterated Nested Least Squares Algorithm (INLSA)](https://www.its.bldrdoc.gov/resources/video-quality-research/inlsa.aspx), will require more accurate NR parameters and NR metrics than currently exist.
 
 Note that each dataset's MOSs are linearly scaled to [1..5] to simplify the statistics, plots, and pooling demonstrated above. 
 
