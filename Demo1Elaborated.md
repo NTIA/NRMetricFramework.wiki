@@ -64,7 +64,7 @@ to obtain variable `data` with size (1,1,1,99). The first dimension is always on
 File **NRpars_unsharp_ccriq.mat** contains the NR parameters calculated by `nrff_unsharp.m` for dataset CCRIQ. When `nrff_unsharp.m` is calculated on more datasets, other NR parameter files will be added to this directory (e.g., 'NRpars_unsharp_bid.mat' for the BID dataset).
 
 Most people will never use the NR parameter format directly. 
-They will either export the NR parameter data or use functions supplied by this repository. See the [metric overview](MetricOverview) for details.
+They will either export the NR parameter data or use functions supplied by this repository. See the [Demo #3](Demo3) for details.
 If you want to examine the NR parameter variable format, execute
 ```matlab
 >> load([base_dir 'group_unsharp\NRpars_unsharp_ccriq.mat'])
