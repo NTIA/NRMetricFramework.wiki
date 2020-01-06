@@ -36,9 +36,9 @@ The below code runs the NRFF on the CCRIQ dataset to calculate features. Either 
 
 ```matlab
 >> base_dir = 'C:\nr_data\';
->> calculate_features(ccriq_dataset, base_dir, 'stimuli', @nrff_unsharp);
+>> calculate_NRpars(ccriq_dataset, base_dir, 'stimuli', @nrff_unsharp);
 ```
-The function `calculate_features.m` creates a sub-directory 'group_unsharp' underneath the base directory with the following contents:
+The function `calculate_NRpars.m` creates a sub-directory 'group_unsharp' underneath the base directory with the following contents:
 
 * .\group_unsharp\NRpars_unsharp_ccriq.mat
 * .\group_unsharp\features\Y_range\ 
