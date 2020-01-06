@@ -54,12 +54,16 @@ This repository does not contain images and videos. See the [subjective datasets
 
 ## Acknowledgements
 
+If you use this repository in your research or product development, please reference this GitHub repository and the paper listed below:
+
+> Margaret H. Pinson, Philip J. Corriveau, Mikołaj Leszczuk, and Michael Colligan, "Open Software Framework for Collaborative Development of No Reference Image and Video Quality Metrics," _Human Vision and Electronic Imaging (HVEI)_, Jan. 2020.
+
 The first version of the code in this repository was designed and made available by:
 * The Institute for Telecommunication Sciences (ITS), which is the research & engineering branch of the National Telecommunication and Information Administration (NTIA), a part of the U.S. Department of Commerce (DOC)
 * The Public Safety Communication Research (PSCR) Division of the National Institute for Standards and Technology (NIST), a part of the U.S. Department of Commerce (DOC)
 
-This repository was made possible in part by discussions and work conducted in the Video Quality Experts Group ([VQEG](https://www.its.bldrdoc.gov/vqeg/vqeg-home.aspx)), especially the efforts of the No Reference Metrics (NORM) project and the Video and Image Models for consumer content Evaluation (VIME) project. 
+This repository was inspired by discussions and work conducted in the Video Quality Experts Group ([VQEG](https://www.its.bldrdoc.gov/vqeg/vqeg-home.aspx)), especially the efforts of the No Reference Metrics (NORM) project and the Video and Image Models for consumer content Evaluation (VIME) project.
 
 ## License
 
-[License](License)
+[License](License) — software disclaimer / release 
