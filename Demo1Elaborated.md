@@ -37,14 +37,14 @@ Either run these NRFF on the CCRIQ dataset or download the data from repository 
 
 ```matlab
 >> base_dir = 'C:\nr_data\';
->> calculate_features(ccriq_datasets, base_dir, 'stimuli', @nrff_unsharp);
+>> calculate_NRpars(ccriq_datasets, base_dir, 'stimuli', @nrff_unsharp);
 ```
-Function `calculate_features.m` provides the control and looping structure to run `nrff_unsharp.m` on multiple media and multiple datasets.
+Function `calculate_NRpars.m` provides the control and looping structure to run `nrff_unsharp.m` on multiple media and multiple datasets.
 For example, you can replace `ccriq_dataset` with `[ccriq_dataset its4s2_dataset]` to calculate `nrff_unsharp.m` on both the CCRIQ and ITS4S2 datasets.
-If you must kill MATLAB or turn off the computer unexpectedly, execute the above command again, and `calculate_features.m` will pick up where it left off.
+If you must kill MATLAB or turn off the computer unexpectedly, execute the above command again, and `calculate_NRpars.m` will pick up where it left off.
 The 'stimuli' option enables parallel processing at the media level. Each thread will calculate all NR features and NR parameters for a single image or video. 
 
-Function `calculate_features.m` creates sub-directory 'group_unsharp' underneath the base directory with the following contents:
+Function `calculate_NRpars.m` creates sub-directory 'group_unsharp' underneath the base directory with the following contents:
 
 * .\group_unsharp\NRpars_unsharp_ccriq.mat
 * .\group_unsharp\features\Y_range\ 
@@ -52,7 +52,7 @@ Function `calculate_features.m` creates sub-directory 'group_unsharp' underneath
 
 `nrff_unsharp.m` calculates two NR features, _Y_range_ and _Y_unsharp_above95%_, and saves them to `[base_dir 'group_unsharp\features']` in subdirectories with the NR feature's name. The feature data for each media is saved to a *.mat file named for the media.
 
-Most people will never need to load and examine NR features. Function `calculate_features.m` does this for you.
+Most people will never need to load and examine NR features. Function `calculate_NRpars.m` does this for you.
 If you want to examine the NR feature variable format, execute
 ```matlab
 >> load([base_dir 'group_unsharp\features\Y_range\ccriq_AutumnMountains_A-4k_phon_1mp.mat'])
@@ -69,7 +69,7 @@ If you want to examine the NR parameter variable format, execute
 ```matlab
 >> load([base_dir 'group_unsharp\NRpars_unsharp_ccriq.mat'])
 ```
-to obtain variable `NRpars`. This structure contains the parameter names, media names, parameter values, the dataset name, and a status variable to help `calculate_features.m` keep track of progress.
+to obtain variable `NRpars`. This structure contains the parameter names, media names, parameter values, the dataset name, and a status variable to help `calculate_NRpars.m` keep track of progress.
 All other information is left in the [dataset structure](DatasetStructure) variable. 
 
 ## Step 3. Analyze NR Parameters
@@ -182,4 +182,4 @@ Note that each dataset's MOSs are linearly scaled to [1..5] to simplify the stat
 
 NR parameter analysis will reveal problems with the NR features and NR parameters. For example, [analyze_NRpars.m](AnalyzeNRPars) provides options to apply a square or square root before analysis, to remove non-linearities. If this provides satisfactory results, the square or square root function would be added to the NR parameter calculation. For an example, see the `nrff_unsharp.m` code, mode `'pars'`.
 
-To re-calculate NR parameters without re-calculating NR features, delete the NR parameter files. In the example above, go to the base directory ('C:\nr_data\') and delete file 'group_unsharp\NRpars_unsharp_ccriq.mat'. As long as the NR feature data for each media is significantly smaller than the media files, [calculate_features.m](CalculateFeatures) will run quickly. As an exercise, erase the NR parameter file and run the `calculate_features` command in Step 2.
+To re-calculate NR parameters without re-calculating NR features, delete the NR parameter files. In the example above, go to the base directory ('C:\nr_data\') and delete file 'group_unsharp\NRpars_unsharp_ccriq.mat'. As long as the NR feature data for each media is significantly smaller than the media files, [calculate_NRpars.m](CalculateNRpars) will run quickly. As an exercise, erase the NR parameter file and run the `calculate_NRpars` command in Step 2.
