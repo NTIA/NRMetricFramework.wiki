@@ -19,7 +19,7 @@ This repository does not contain images and videos. See the [subjective datasets
 ## References
 - [Dataset Structure](DatasetStructure) — variables that describe subjective datasets
 - [License](License) — software disclaimer / release 
-- [NR Metrics and RCA](NRMetrics) — list of algorithms in this repository
+- [List of Metrics](ListMetrics) — list of NR metrics in this repository
 - [Publications](Publications) — papers that describe this repository 
 - [Subjective Datasets](SubjectiveDatasets) — list of subjective datasets for no reference metric research
 - [Wishlist](Wishlist) — future capabilities
