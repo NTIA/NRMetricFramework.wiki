@@ -38,9 +38,7 @@ Inline Documentation:
 
 ## Usage
 
-Calculate Features is used to calculate features and parameters. See [feature overview](FeatureOverview) for the difference between the two. Calculate Features takes a feature function, a [nr_dataset](DatasetStructure), and a feature_base_dir as arguments.
-
-The feature function must be formatted as specified in the above inline documentation otherwise the code will not properly run. See [this page](ExampleNrff) for examples.
+Calculate Features is used to calculate NR features and NR parameters. Calculate Features takes a feature function, a [nr_dataset](DatasetStructure), and a feature_base_dir as arguments. The feature function must be formatted as specified in the above inline documentation otherwise the code will not properly run. See [Demo #1](Demo1) for definitions and see [Demo #2](Demo2) for a tutorial on writing feature functions. 
 
 'nr_dataset' is the output from [import_dataset](ImportDataSet), which can be given as either a single dataset or an array of datasets, and the feature_base_dir is the directory where all the calculated features (and parameters) will be stored. 
 
