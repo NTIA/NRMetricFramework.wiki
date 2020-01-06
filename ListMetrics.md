@@ -1,4 +1,4 @@
-# No Reference Parameters and Metrics Available 
+# List of No Reference Parameters and Metrics
 
 This wiki page identifies the NR parameters and NR metrics currently available in this repository. 
 * **NR metrics** predict overall quality, usually mean opinion score (MOS)
