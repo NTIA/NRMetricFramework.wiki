@@ -14,7 +14,7 @@ This demo is intended for programmers who want to understand implementation deta
 * **NR metrics** predict overall quality, usually MOS.
 * **No Reference Feature Functions (NRFF)** calculate a **group** of related NR features and NR parameters.
 
-See [feature overview](FeatureOverview) to learn why RCA is critical and how to develop NR features and NR parameters.
+See the 2020 HVEI paper ["Open Software Framework for Collaborative Development of No Reference Image and Video Quality Metrics"](Publications) to learn why RCA is critical and how to develop NR features and NR parameters.
 
 ## Step 1. Organize Training Data
 
