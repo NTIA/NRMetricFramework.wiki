@@ -4,7 +4,7 @@ This tutorial describes how to create a no-reference feature function (NRFF).
 
 ## Preliminaries
 
-This demo assumes that you have already gone through [Demo #1](Demo1UnsharpForProgrammers) and calculated several parameters that you'd like to use to generate a metric. In general, it is easier to have all parameters loaded into the workspace before starting. See [Demo #1](Demo1) for **definitions**.
+This demo assumes that you have already gone through [Demo #1](Demo1) and calculated several parameters that you'd like to use to generate a metric. In general, it is easier to have all parameters loaded into the workspace before starting. See [Demo #1](Demo1) for **definitions**.
 
 ***
 
