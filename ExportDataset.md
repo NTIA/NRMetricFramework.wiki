@@ -29,7 +29,7 @@ On each page except for _Category_list_, the first row contains field names with
 
 ## Details
 
-We note that the end user must supply `nr_dataset`, a variable that conforms to the [dataset structure](wiki/DatasetStructure). This structure is created by [import_dataset](wiki/ImportDatset). That wiki page also describes the intended workflow for creating dataset structures. `filename` is the name of the file we're writing the excel file to. There are no checks for if the file already exists or not. 
+We note that the end user must supply `nr_dataset`, a variable that conforms to the [dataset structure](wiki/DatasetStructure). This structure is created by [import_dataset](ImportDatset). That wiki page also describes the intended workflow for creating dataset structures. `filename` is the name of the file we're writing the excel file to. There are no checks for if the file already exists or not. 
 
 In general, the code proceeds as follows:
 
