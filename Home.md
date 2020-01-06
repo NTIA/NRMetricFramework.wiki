@@ -27,7 +27,7 @@ This repository does not contain images and videos. See the [subjective datasets
 ## Main Functions
 - [analyze_NRpars.m](AnalyzeNRpars)
 - [import_dataset.m](ImportDataset)
-- [calculate_features.m](CalculateFeatures)
+- [calculate_NRpars.m](CalculateNRpars)
 - [compromise_NRpars.m](CompromiseNRpars)
 
 ## Exporting Functions
