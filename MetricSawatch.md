@@ -7,7 +7,7 @@ We suggest this name for a family of NR metrics as analogy for collaboration.
 We tackle a difficult task, where we hope to produce NR metrics with higher and higher accuracy. 
 
 ## Usage
-The `metric_sawatch.m` code also provides an example illustrating how to write a metric function that is compatible with the no reference feature function (NRFF) specifications used by [calculate_features.m](CalculateFeatures), [analyze_NRpars.m](AnalyzeNRpars), [compromise_NRpars.m](CompromiseNRpars) and [calculate_metric.m](CalculateMetric). 
+The `metric_sawatch.m` code also provides an example illustrating how to write a metric function that is compatible with the no reference feature function (NRFF) specifications used by [analyze_NRpars.m](AnalyzeNRpars), [calculate_features.m](CalculateFeatures), and [compromise_NRpars.m](CompromiseNRpars). 
 See [Demo #2](Demo2), option 5, for more information.
 
 Where NRFF are calculated from media (images or videos), a metric is calculated from NR parameters that were already calculated and saved. See [Demo #3](Demo3) and the details below for more information. 
