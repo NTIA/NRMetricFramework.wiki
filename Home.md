@@ -30,7 +30,7 @@ As an example of a general front-to-back workflow, starting from raw-data to met
 >> metric_struct = calculate_metric(pending_calc_struct, true);
 ```
 
-For a more detailed tutorial, see [Demo #1](Demo1), [Demo #2](Demo2), and [Demo](Demo3).
+For a more detailed tutorial, see [Demo #1](Demo1), [Demo #2](Demo2), and [Demo #3](Demo3).
 
 ## Tutorials / Demos 
 - [Demo #1](Demo1) — get started
