@@ -25,11 +25,9 @@ This repository does not contain images and videos. See the [subjective datasets
 - [Wishlist](Wishlist) — future capabilities
 
 ## Main Functions
+- [analyze_NRpars.m](AnalyzeNRpars)
 - [import_dataset.m](ImportDataset)
 - [calculate_features.m](CalculateFeatures)
-
-## Functions for Analysis
-- [analyze_NRpars.m](AnalyzeNRpars)
 - [compromise_NRpars.m](CompromiseNRpars)
 
 ## Exporting Functions
