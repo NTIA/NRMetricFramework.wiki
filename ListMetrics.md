@@ -1,12 +1,18 @@
 # List of No Reference Parameters and Metrics
 
 This wiki page identifies the NR parameters and NR metrics currently available in this repository. 
-* **NR metrics** predict overall quality, usually mean opinion score (MOS)
-* **NR parameters** provide root cause analysis (RCA), typically for a single impairment
 
+***
 
-## NR Metric Sawatch
+# NR Metrics
+
+## Sawatch
 Function [metric_sawatch.m](MetricSawatch) is provided as the basis for a series of NR metrics that provide RCA. The intention is that Sawatch will be updated regularly instead of remaining a fixed, static algorithm.
+
+
+***
+
+# NR Parameters
 
 ## Contrast
 
