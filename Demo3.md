@@ -18,7 +18,7 @@ The NR parameters for this demo are available in `demo2.zip`, which should be un
 Let us begin by calculating two parameters for the CCRIQ dataset. We will use **nrff_panIPS** and **nrff_unsharp**, which calculate features based on camera pan speed and the unsharp filter respectively. 
 
 ```matlab
->> load new_nr_datasets.mat;
+>> load iqa_camera.mat;
 >> base_dir = 'C:\nr_data\';
 >> [NR_pars_panIPS] = calculate_NRpars(ccriq_dataset, base_dir, 'none', @nrff_panIPS);
 >> [NR_pars_unsharp] = calculate_NRpars(ccriq_dataset, base_dir, 'none', @nrff_unsharp);
@@ -115,7 +115,8 @@ Function [compromise_NRpars.m](CompromiseNRpars) can also be called for three or
 The third input argument is `false` because the NR parameters 1, 2, and 3 in `metric_sawatch.m` have already been scaled to [0..1].
 
 ```matlab
->> load new_nr_datasets.mat;
+>> load iqa_camera.mat;
+>> load vqa_camera.mat;
 >> image_datasets = [bid_dataset ccriq_dataset cid2013_dataset cv_dataset its4s2_dataset livewild_dataset ];
 >> video_datasets = [its4s_dataset its4s3_dataset its4s4_dataset konvid1k_dataset];
 >> consumer_datasets = [image_datasets video_dataset];
@@ -213,7 +214,8 @@ Plus a new interface option:
 
 To demonstrate, we will use the CCRIQ dataset described by `ccriq_dataset` and version 1 of [metric_sawatch.m](MetricSawatch). Begin by loading the dataset structures and initializing variables:
 ```matlab
->> load new_nr_datasets.mat;
+>> load iqa_camera.mat;
+>> load vqa_camera.mat;
 >> image_datasets = [bid_dataset ccriq_dataset cid2013_dataset cv_dataset its4s2_dataset livewild_dataset ];
 >> video_datasets = [its4s_dataset its4s3_dataset its4s4_dataset konvid1k_dataset];
 >> consumer_datasets = [image_datasets video_dataset];
