@@ -2,7 +2,7 @@
 
 ## Overview
 
-Function takes any video file and converts it into an avi file. 
+Function takes any video file and converts it into an uncompressed AVI file. 
 
 ```
 Inline Documentation
@@ -27,12 +27,11 @@ Inline Documentation
 
 ## Usage
 
-This function is meant for converting alternate video formats into AVI files. This is the preferred format for No Reference Metric research.
-
+This function is meant for converting alternate video formats into AVI files. This is the preferred format for videos used by this repository.
 
 ## Semantics
 
-Function takes a video file and reads it using **vision.VideoFileReader** and converts the video into the YCbCr color space. Each frame is then resized and converted into the proper format for an avi file. Function uses **write_avi()** to write the video file out as an avi file. Function will fail silently if error occur in its execution. 
+Function takes a video file and reads it using **vision.VideoFileReader** and converts the video into the YCbCr color space. Each frame is then resized and converted into the proper format for an uncompressed AVI file. Function uses **write_avi()** to write the video file out as an AVI file. Function will fail silently if an error occurs during its execution. 
 
 ## Dependencies
 
