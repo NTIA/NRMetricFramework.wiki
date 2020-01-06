@@ -62,4 +62,4 @@ This repository was made possible in part by discussions and work conducted in t
 
 ## License
 
-[License](License)
+[License](License) — software disclaimer / release 
