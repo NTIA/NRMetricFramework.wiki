@@ -34,6 +34,9 @@ This repository does not contain images and videos. See the [subjective datasets
 - [export_dataset.m](ExportDataset)
 - [paramToMatrix.m](ParamToMatrix)
 
+## Display Images or Videos
+-[display_xyt.m and display_color_xyt.m](DisplayImage)
+
 ## Media Read, Write, and Color Space Conversion
 - [convert_media.m](ConvertMedia)
 - [read_avi.m](ReadAvi)
