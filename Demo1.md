@@ -31,46 +31,56 @@ In the code below, the user should update the path to match the directory the CC
 
 ## Step 2. Calculate NR Features and NR Parameters
 
-For this demo, we will use the no-reference feature function (NRFF) `nrff_unsharp.m` which describes blurring in images.
+For this demo, we will use the no-reference feature function (NRFF) `nrff_blur.m` which describes blurring in images.
 
 The below code runs the NRFF on the CCRIQ dataset to calculate features. Either run these NRFF on the CCRIQ dataset or download the data from repository file `demo1.zip` into directory `C:\nr_data\`. 
 
 ```matlab
 >> base_dir = 'C:\nr_data\';
->> calculate_NRpars(ccriq_dataset, base_dir, 'stimuli', @nrff_unsharp);
+>> calculate_NRpars(ccriq_dataset, base_dir, 'stimuli', @nrff_blur);
 ```
-The function `calculate_NRpars.m` creates a sub-directory 'group_unsharp' underneath the base directory with the following contents:
+The function `calculate_NRpars.m` creates a sub-directory 'group_blur' underneath the base directory with the following contents:
 
-* .\group_unsharp\NRpars_unsharp_ccriq.mat
-* .\group_unsharp\features\Y_range\ 
-* .\group_unsharp\features\Y_unsharp_above95%\
+* .\group_blur\NRpars_blur_ccriq.mat
+* .\group_blur\features\laplacian-above90%\ 
+* .\group_blur\features\sobel-std\
+* .\group_blur\features\Y_unsharp_range\ 
+* .\group_blur\features\Y_unsharp_above95%\
 
-`nrff_unsharp.m` calculates two NR features:
+`nrff_blur.m` calculates two NR features:
 
-* _Y_range_ 
-* _Y_unsharp_above95%_, 
+* _unsharp_ 
+* _viqet-sharpness_, 
 
-and saves them to `[base_dir 'group_unsharp\features']` in subdirectories with the NR feature's name. The feature data for each media is saved to a *.mat file named after the media.
+and saves them to `[base_dir 'group_blur\features']` in subdirectories with the NR feature's name. The feature data for each media is saved to a *.mat file named after the media.
 
-File **NRpars_unsharp_ccriq.mat** contains the NR parameters calculated by `nrff_unsharp.m` for the dataset CCRIQ.
+File **NRpars_blur_ccriq.mat** contains the NR parameters calculated by `nrff_blur.m` for the dataset CCRIQ.
 
 To examine the NR parameter variable format using the MATLAB variable window, execute
 ```matlab
->> load([base_dir 'group_unsharp\NRpars_unsharp_ccriq.mat'])
+>> load([base_dir 'group_blur\NRpars_blur_ccriq.mat'])
 ```
 to obtain variable `NRpars`. This structure contains the parameter names, media names, parameter values, the dataset name, and other relevant information.
 
 ## Step 3. Analyze NR Parameters
 
-Function [analyze_NRpars.m](AnalyzeNRpars) analyzes the performance of the NR parameters calculated by one NRFF. Function `nrff_unsharp.m` calculates one NR parameter, _unsharp_. To analyze _unsharp_, execute:
+Function [analyze_NRpars.m](AnalyzeNRpars) analyzes the performance of the NR parameters calculated by one NRFF. Function `nrff_blur.m` calculates two NR parameters, _unsharp_ and _viqet-sharpness_. To analyze _blur_, execute:
 
 ```matlab
->> analyze_NRpars(ccriq_dataset, base_dir, @nrff_unsharp, 'plot');
+>> analyze_NRpars(ccriq_dataset, base_dir, @nrff_blur, 'plot');
 
+NRFF Group blur
+
+--------------------------------------------------------------
 1) unsharp 
 ccriq            corr =  0.61  rmse =  0.81  percentiles [ 0.55, 1.50, 1.84, 2.17, 3.16]
 
 average          corr =  0.61  rmse =  0.81
+--------------------------------------------------------------
+2) viqet-sharpness 
+ccriq            corr =  0.67  rmse =  0.76  percentiles [ 2.19, 4.13, 5.01, 5.95, 7.28]
+
+average          corr =  0.67  rmse =  0.76
 ```
 
 The function [analyze_NRpars.m](AnalyzeNRpars) calculates:
@@ -83,12 +93,12 @@ Note that [analyze_NRpars.m](AnalyzeNRpars) only uses the **training data** for 
 
 ### Categorical Comparison
 
-We will now compare the performance of _unsharp_ for the CCRIQ dataset's main design variable: monitor resolution. 
+We will now compare the performance of _blur_ for the CCRIQ dataset's main design variable: monitor resolution. 
 
 First, we will find out what [categories](DatasetStructure) available for the CCRIQ dataset using the *'info'* flag to **analyze_NRPars**.
 
 ```matlab
->> analyze_NRpars(ccriq_dataset, base_dir, @nrff_unsharp, 'info');
+>> analyze_NRpars(ccriq_dataset, base_dir, @nrff_blur, 'info');
 
 Available categories for analysis:
 Dataset ccriq
@@ -102,7 +112,7 @@ For each category, `analyze_NRpars.m` lists available options.
 
 We want category four, monitor resolution.
 
-The below MATLAB command analyzes _unsharp_ for the CCRIQ dataset, split by monitor resolution, and creates three plots: 
+The below MATLAB command analyzes _blur_ for the CCRIQ dataset, split by monitor resolution, and creates three plots: 
 
 * overall
 * FHD monitor
@@ -111,63 +121,88 @@ The below MATLAB command analyzes _unsharp_ for the CCRIQ dataset, split by moni
 These plots and statistics indicate whether the NR parameter has any particular biases toward 4K monitor displays. 
 
 ```matlab
->> analyze_NRpars(ccriq_dataset, base_dir, @nrff_unsharp, 'plot', 'category', 4);
+>> analyze_NRpars(ccriq_dataset, base_dir, @nrff_blur, 'plot', 'category', 4);
 
 Loading NR parameters. This will be very slow, if not yet calculated
-unsharp already calculated for ccriq
+blur already calculated for ccriq
 
 NR parameters loaded
 
 *************************************************************
-NRFF Group unsharp
+NRFF Group blur
 
 --------------------------------------------------------------
 1) unsharp 
 ccriq            corr =  0.61  rmse =  0.81  percentiles [ 0.55, 1.50, 1.84, 2.17, 3.16]
 
-OBOBOBaverage          corr =  0.61  rmse =  0.81
+average          corr =  0.61  rmse =  0.81
 
 
-Analyze by Monitor resolution
+Analyze by Camera Type
 
-FHD              corr =  0.56  rmse =  0.81  percentiles [ 0.55, 1.44, 1.69, 2.00, 2.43]
-4K               corr =  0.69  rmse =  0.77  percentiles [ 0.61, 1.64, 1.98, 2.44, 3.16]
+PhoneTablet      corr =  0.67  rmse =  0.74  percentiles [ 0.86, 1.47, 1.80, 2.13, 3.09]
+Compact          corr =  0.56  rmse =  0.87  percentiles [ 0.55, 1.52, 1.88, 2.17, 3.16]
+DSLR             corr =  0.54  rmse =  0.78  percentiles [ 0.93, 1.53, 1.88, 2.25, 3.10]
+--------------------------------------------------------------
+2) viqet-sharpness 
+ccriq            corr =  0.67  rmse =  0.76  percentiles [ 2.19, 4.13, 5.01, 5.95, 7.28]
+
+average          corr =  0.67  rmse =  0.76
+
+
+Analyze by Camera Type
+
+PhoneTablet      corr =  0.71  rmse =  0.69  percentiles [ 2.29, 3.97, 4.92, 5.82, 7.28]
+Compact          corr =  0.61  rmse =  0.84  percentiles [ 2.19, 4.34, 5.12, 5.95, 7.04]
+DSLR             corr =  0.61  rmse =  0.73  percentiles [ 2.98, 4.37, 5.21, 6.27, 7.17]
 ```
 
-When `nrff_unsharp.m` has been calculated for multiple datasets, `analyze_NRpars.m` creates a table that allows comparisons between datasets. The full report is provided. 
+When `nrff_blur.m` has been calculated for multiple datasets, `analyze_NRpars.m` creates a table that allows comparisons between datasets. The full report is provided. In this example, we omit the optional plots.
 
 ```matlab
->> analyze_NRpars([bid_dataset ccriq_dataset cid2013_dataset cv_dataset its4s2_dataset livewild_dataset], base_dir, @nrff_unsharp, 'plot');
+>> analyze_NRpars([bid_dataset ccriq_dataset cid2013_dataset cv_dataset its4s2_dataset livewild_dataset], base_dir, @nrff_blur);
 
 Loading NR parameters. This will be very slow, if not yet calculated
-unsharp already calculated for bid
+blur already calculated for bid
 
-unsharp already calculated for ccriq
+blur already calculated for ccriq
 
-unsharp already calculated for cid2013
+blur already calculated for cid2013
 
-unsharp already calculated for C&V
+blur already calculated for C&V
 
-unsharp already calculated for its4s2
+blur already calculated for its4s2
 
-unsharp already calculated for LIVE-Wild
+blur already calculated for LIVE-Wild
 
 NR parameters loaded
 
 *************************************************************
-NRFF Group unsharp
+NRFF Group blur
 
 --------------------------------------------------------------
 1) unsharp 
-bid              corr =  0.50  rmse =  0.88  percentiles [ 0.66, 1.37, 1.65, 1.86, 2.55]
+bid              corr =  0.51  rmse =  0.87  percentiles [ 0.70, 1.32, 1.60, 1.77, 2.42]
 ccriq            corr =  0.61  rmse =  0.81  percentiles [ 0.55, 1.50, 1.84, 2.17, 3.16]
 cid2013          corr =  0.73  rmse =  0.61  percentiles [ 0.00, 1.66, 1.93, 2.19, 2.88]
 C&V              corr =  0.50  rmse =  0.62  percentiles [ 0.77, 1.75, 1.93, 2.07, 2.37]
 its4s2           corr =  0.55  rmse =  0.62  percentiles [ 0.68, 1.60, 1.86, 2.05, 2.68]
 LIVE-Wild        corr =  0.49  rmse =  0.71  percentiles [ 0.74, 1.82, 2.02, 2.18, 2.71]
 
-average          corr =  0.56  rmse =  0.71
-pooled           corr =  0.50  rmse =  0.76  percentiles [ 0.00, 1.62, 1.89, 2.11, 3.16]
+average          corr =  0.57  rmse =  0.71
+pooled           corr =  0.49  rmse =  0.77  percentiles [ 0.00, 1.61, 1.88, 2.10, 3.16]
+
+--------------------------------------------------------------
+2) viqet-sharpness 
+bid              corr =  0.47  rmse =  0.90  percentiles [ 2.33, 4.29, 5.05, 5.64, 7.43]
+ccriq            corr =  0.67  rmse =  0.76  percentiles [ 2.19, 4.13, 5.01, 5.95, 7.28]
+cid2013          corr =  0.74  rmse =  0.61  percentiles [ 1.00, 5.20, 5.79, 6.35, 7.70]
+C&V              corr =  0.46  rmse =  0.64  percentiles [ 2.94, 5.18, 5.89, 6.20, 7.12]
+its4s2           corr =  0.61  rmse =  0.59  percentiles [ 2.09, 4.70, 5.54, 6.17, 7.73]
+LIVE-Wild        corr =  0.49  rmse =  0.71  percentiles [ 2.32, 5.06, 5.73, 6.29, 7.99]
+
+average          corr =  0.57  rmse =  0.70
+pooled           corr =  0.54  rmse =  0.74  percentiles [ 1.00, 4.66, 5.51, 6.15, 7.99]
 ```
 
 Note that each dataset's MOSs are linearly scaled to [1..5] to simplify the statistics, plots, and pooling demonstrated above. 
@@ -176,6 +211,6 @@ Note that each dataset's MOSs are linearly scaled to [1..5] to simplify the stat
 
 NR parameter analysis will reveal problems with the NR features and NR parameters. For example, [analyze_NRpars.m](AnalyzeNRPars) provides options to apply a square or square root before analysis, to remove non-linearities. 
 
-If this provides satisfactory results, the square or square root function can be added to the NR parameter calculation to update the parameters. For an example, see the `nrff_unsharp.m` code, mode `'pars'`.
+If this provides satisfactory results, the square or square root function can be added to the NR parameter calculation to update the parameters. For an example, see the `nrff_blur.m` code, mode `'pars'`.
 
 To re-calculate NR parameters without re-calculating NR features, delete the NR parameter files.
