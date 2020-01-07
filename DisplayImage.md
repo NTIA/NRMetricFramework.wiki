@@ -7,7 +7,8 @@ DISPLAY_XYT
 SYNTAX
  display_xyt(y)
 SEMANTICS
- Open a new window and display luma image Y, using square pixels and pixel-for-pixel display.
+ Open a new window and display luma image Y, using square pixels and pixel-for-pixel 
+ display.
 ```
 
 ```
@@ -16,14 +17,16 @@ DISPLAY_COLOR_XYT
 SYNTAX
  display_xyt(y, cb, cr)
 SEMANTICS
- Open a new window and display color (YCbCr) image using square pixels and pixel-for-pixel display.
+ Open a new window and display color (YCbCr) image using square pixels and pixel-for-pixel 
+ display.
 ```
 
 ## Usage
 
-* Image planes (`y`, `cb`, and `cr`) must have coordinates (row,col,time).  
-* No attempt is made to play videos at the correct speed.
-* Functions assume 8-bit display. `y` range must be [0..255]. `cb` and `cr` range must be [-128..127].
+* Image planes (`y`, `cb`, and `cr`) must have coordinates (row,col,time)
+* No attempt is made to play videos at the correct speed
+* `y` range must be [0..255]
+* `cb` and `cr` range must be [-128..127]
 
 ## Options
 
