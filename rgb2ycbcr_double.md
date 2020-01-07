@@ -37,12 +37,30 @@
 
 ## Usage
 
-Pass this function a RGB image either as an n x m x 3 array of as three separate nxm arrays. This difference in input must be specified with the 'rgb' flag or the 'r', 'g', and 'b' flags separately to identify each color dimension:
+This function can be called several ways. 
+
+You can separate the three color planes (red, green, and blue) into three separate variables (`r`,`g`, and `b`), and return the YCbCr color planes in three separate variables (`y`, `cb`, and `cr`).
 ```
->> ycbcr_image = rgb2ycbcy_double('rgb', nxmx3);
->> ycbcr_image = rgb2ycbcy_double('r', nxmr, 'g', nxmg, 'b', nxmb);
+>> [y, cb, cr] = rgb2ycbcr_double(r, g, b);
 ```
 
-## Details
-Read the inline function documentation for information on the other option.
+If converting an image, all three color planes can be in a single variable. The 3rd dimension will be the color plane.
+```
+>> [ycbcr] = rgb2ycbcr_double(rgb);
+```
 
+To mix and match these two modes, use optional flags 'ycbcr' and 'y_cb_cr':
+```
+>> [ycbcr] = rgb2ycbcr_double(r, g, b, 'ycbcr');
+>> [y_cb_cr] = rgb2ycbcr_double(rgb, 'y_cb_cr');
+```
+
+By default, this function assumes 8-bit values in the range [0..255]. If your input variable is in the range [0..1], append the optional flag 'img'. In this example, the RGB image is on the range [0..1] and we want to split this into three separate image planes. 
+```
+>> [y, cb, cr] = rgb2ycbcr_double(rgb, 'img', 'y_cb_cr');
+```
+
+Similarly, this function assumes the Cb and Cr planes range from [0..255]. If you want Cb and Cr to be centered around zero, with range [-128..127], use the optional flag '128'.
+```
+>> [ycbcr] = rgb2ycbcr_double(rgb, '128');
+```
