@@ -33,9 +33,9 @@ Sawatch Version 1 is reported on a [5..1] scale. Three NR parameters provide RCA
 * White Level — is the media is too dark?
 * PanIPS — does the camera move too quickly?
 
-**Sharpness** combines quality estimations from two algorithms. The first is based on the unsharp filter and finds the sharpest areas of an image by dividing the image into [100 blocks](Divide100Blocks). The second uses the laplacian filter, as proposed by the VQEG Image Quality Evaluation Tool ([VIQET](https://github.com/VIQET)), and finds the sharpest areas of an image overall, on a pixel-by-pixel basis. Both algorithms perform similarly. 
+**Sharpness** combines quality estimations from two algorithms from `nrff_blur.m`. The first is based on the unsharp filter and finds the sharpest areas of an image by dividing the image into [100 blocks](Divide100Blocks). The second uses the Laplacian filter, as proposed by the VQEG Image Quality Evaluation Tool ([VIQET](https://github.com/VIQET)), and finds the sharpest areas of an image overall, on a pixel-by-pixel basis. Both algorithms perform similarly. 
 
-**White Level** considers only the luma plane (Y), and only penalizes media if the 98th percentile values drops below 150. This threshold was chosen based on [subjective datasets](SubjectiveDatasets) BID, CCRIQ, CID2013_dataset, ITS4S2, ITS4S3, and Live Wild.
+**White Level** considers only the luma plane (Y), and only penalizes media if the 98th percentile values drops below 150. This threshold was chosen based on [subjective datasets](SubjectiveDatasets) BID, CCRIQ, CID2013_dataset, ITS4S2, ITS4S3, and Live Wild. See `nrff_auto_enhancement.m`.
 
 **PanIPS** was trained on the ITS4S4 dataset, which contains only camera pans. **PanIPS** only considers the overall motion of the camera. PanIPS may make be inaccurate when given videos that contain complex motion (e.g., two large objects moving different directions). IPS refers to the speed of the pan, measured in images per second. 
 
