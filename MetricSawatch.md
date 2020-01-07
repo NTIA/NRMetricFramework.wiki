@@ -29,19 +29,19 @@ NR metric Sawatch is provided as a starting point for collaboratively developed 
 * RCA unavailable for [many impairments](https://docs.google.com/spreadsheets/d/1A9pJd0RR1ZrvcmU_B9XuF6okQkq9nFlDekJWp-cq3Fo/edit#gid=0) (e.g., noise, compression, ringing, interlace).
 
 Sawatch Version 1 is reported on a [5..1] scale. Three NR parameters provide RCA:
-* Sharpness — is the most in-focus region of the media is too blurry?
 * White Level — is the media is too dark?
+* Sharpness — is the most in-focus region of the media is too blurry?
 * PanIPS — does the camera move too quickly?
 
-**Sharpness** combines quality estimations from two algorithms from `nrff_blur.m`. The first is based on the unsharp filter and finds the sharpest areas of an image by dividing the image into [100 blocks](Divide100Blocks). The second uses the Laplacian filter, as proposed by the VQEG Image Quality Evaluation Tool ([VIQET](https://github.com/VIQET)), and finds the sharpest areas of an image overall, on a pixel-by-pixel basis. Both algorithms perform similarly. 
+**WhiteLevel** from `nrff_auto_enhancement.m` considers only the luma plane (Y) and only penalizes media when the 98th percentile drops below 150. This threshold was chosen based on [subjective datasets](SubjectiveDatasets) BID, CCRIQ, CID2013_dataset, ITS4S2, ITS4S3, and Live Wild.
 
-**White Level** considers only the luma plane (Y), and only penalizes media if the 98th percentile values drops below 150. This threshold was chosen based on [subjective datasets](SubjectiveDatasets) BID, CCRIQ, CID2013_dataset, ITS4S2, ITS4S3, and Live Wild. See `nrff_auto_enhancement.m`.
+**Blur** combines quality estimations from two algorithms from `nrff_blur.m`. The first is based on the unsharp filter and finds the sharpest areas of an image by dividing the image into [100 blocks](Divide100Blocks). The second uses the Laplacian filter, as proposed by the VQEG Image Quality Evaluation Tool ([VIQET](https://github.com/VIQET)), and finds the sharpest areas of an image overall, on a pixel-by-pixel basis. Both algorithms perform similarly. 
 
-**PanIPS** was trained on the ITS4S4 dataset, which contains only camera pans. **PanIPS** only considers the overall motion of the camera. PanIPS may make be inaccurate when given videos that contain complex motion (e.g., two large objects moving different directions). IPS refers to the speed of the pan, measured in images per second. 
+**PanSpeed** from `nrff_PanIPS.m` was trained on the ITS4S4 dataset, which contains only camera pans. **PanSpeed** only considers the overall motion of the camera. **PanSpeed** may make be inaccurate when given videos that contain complex motion (e.g., two large objects moving different directions). IPS refers to the speed of the pan, measured in images per second. 
 
 **Sawatch** version 1 scales each NR parameter to [0..1], calculates the overall NR metric, and saves all data as per NR parameters. 
 The form of the Sawatch metric is a linear equation of the form:
      MOS = 5 - wt(1) * par1 - wt(2) * par2 - wt3 * par(3)
-Where par1, par2, and par3 are **Sharpness**, **White Level**, and **PanIPS** respectively. Each of three parameter is also reported separately, to provide RCA. 
+Where par1, par2, and par3 are **WhiteLevel**, **Blur**, and **PanSpeed** respectively. Each of three parameter is also reported separately, to provide RCA. 
 A user who wants to ignore the impact of a particular impairment can simply set that parameter's weight to zero. 
-As an example, broadcasters may wish to ignore **White Level** problems (e.g., the artist intentionally created a very dark movie scene).
+As an example, broadcasters may wish to ignore **WhiteLevel** (e.g., the artist intentionally created a very dark movie scene).
