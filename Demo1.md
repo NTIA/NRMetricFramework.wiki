@@ -1,10 +1,7 @@
 # Demo #1: Download Datasets, Calculate NR Parameters, and Analyze Performance 
 
 This wiki page demonstrates the workflow to run and analyze another developer's NR parameters.
-
-## Purpose
-
-This demo is intended for people who only care about the interface and using the functions. [Demo #1 Elaborated](Demo1Elaborated) covers the same material and code but provides more details about implementation and execution.
+This is part one of a three part tutorial that demonstrates capabilities of the NRMetricFramework repository. 
 
 ### Definitions
 * **Mean Opinion Scores (MOS)** estimate overall quality; the usual range is [1..5] where 1 is bad and 5 is excellent.
