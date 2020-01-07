@@ -42,10 +42,6 @@ The below code runs the NRFF on the CCRIQ dataset to calculate features. Either 
 The function `calculate_NRpars.m` creates a sub-directory 'group_blur' underneath the base directory with the following contents:
 
 * .\group_blur\features\ 
-* .\group_blur\features\laplacian-above90%\ 
-* .\group_blur\features\sobel-std\
-* .\group_blur\features\Y_unsharp_above95%\
-* .\group_blur\features\Y_unsharp_range\ 
 * .\group_blur\NRpars_blur_ccriq.mat
 
 `nrff_blur.m` calculates two NR features:
@@ -54,6 +50,10 @@ The function `calculate_NRpars.m` creates a sub-directory 'group_blur' underneat
 * _viqet-sharpness_, 
 
 and saves them to `[base_dir 'group_blur\features']` in subdirectories with the NR feature's name. The feature data for each media is saved to a *.mat file named after the media.
+* .\group_blur\features\laplacian-above90%\ 
+* .\group_blur\features\sobel-std\
+* .\group_blur\features\Y_unsharp_above95%\
+* .\group_blur\features\Y_unsharp_range\ 
 
 File **NRpars_blur_ccriq.mat** contains the NR parameters calculated by `nrff_blur.m` for the dataset CCRIQ.
 
