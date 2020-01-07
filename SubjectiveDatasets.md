@@ -69,10 +69,10 @@ This dataset contains two sessions with different experiment designs: CCRIQ data
 ### **cid2013**
 The Camera Image Database 2013 (CID2013) explores the relationship between camera type and scene composition.
 * [Publication](https://ieeexplore.ieee.org/document/6975172)
-* [Download](https://www.helsinki.fi/psychology/groups/visualcognition/) **Moved or no longer available**
+* [Download](https://zenodo.org/record/2647033)
 * Rigorous experiment design&mdash;identical scene compositions photographed with multiple cameras
 * Limited subject matter
-* Atypical subjective method 
+* Unusual subjective method 
 * MATLAB variable: cid2013_dataset
     * Category = scene composition (8 scenes)
 
