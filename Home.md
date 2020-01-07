@@ -33,20 +33,17 @@ This repository does not contain images and videos. See the [subjective datasets
 - [export_dataset.m](ExportDataset)
 - [paramToMatrix.m](ParamToMatrix)
 
-## Display Images or Videos
-- [display_xyt.m and display_color_xyt.m](DisplayImage)
-
-## Media Read, Write, and Color Space Conversion
-- [convert_media.m](ConvertMedia)
-- [read_avi.m](ReadAvi)
-- [read_media.m](ReadMedia)
-- [rgb2ycbcr_double.m](rgb2ycbcr_double)
+## Media Functions 
+- [convert_media.m](ConvertMedia) — convert videos to uncompressed AVI
+- [display_xyt.m and display_color_xyt.m](DisplayImage) — shown an image or video
+- [read_avi.m](ReadAvi) — read an uncompressed AVI file
+- [read_media.m](ReadMedia) — read a dataset's media
+- [rgb2ycbcr_double.m](rgb2ycbcr_double) — color space conversion: RGB to YCbCr
 - write_avi.m — write a video to an uncompressed AVI file
+- ycbcr2rgb_double.m — color space conversion: YCbCr to RGB
 
 ## Image Processing Functions
-- display_color_xyt.m — display YCbCr (or YUV) image
-- display_xyt.m — display luma (Y) image
-- [divide_100_blocks.m](Divide100Blocks)
+- [divide_100_blocks.m](Divide100Blocks) — specify 100 regions, roughly equal in size
 - filter_sobel.m — Sobel filter
 - filter_si_hv_adapt.m — large edge [spatial information (SI) filter](https://www.its.bldrdoc.gov/resources/video-quality-research/guides-and-tutorials/spatial-information-si-filter.aspx)
 - filter_smooth.m — bandpass filter with characteristics similar to SI filter used by filter_si_hv_adapt.m
