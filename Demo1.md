@@ -31,7 +31,7 @@ In the code below, the user should update the path to match the directory the CC
 
 ## Step 2. Calculate NR Features and NR Parameters
 
-For this demo, we will use the no-reference feature function (NRFF) `nrff_blur.m` which describes blurring in images.
+For this demo, we will use the no-reference feature function (NRFF) `nrff_blur.m` which measures blurring in images.
 
 The below code runs the NRFF on the CCRIQ dataset to calculate features. Either run these NRFF on the CCRIQ dataset or download the data from repository file `demo1.zip` into directory `C:\nr_data\`. 
 
@@ -215,3 +215,16 @@ NR parameter analysis will reveal problems with the NR features and NR parameter
 If this provides satisfactory results, the square or square root function can be added to the NR parameter calculation to update the parameters. For an example, see the `nrff_blur.m` code, mode `'pars'`.
 
 To re-calculate NR parameters without re-calculating NR features, delete the NR parameter files.
+
+
+## Appendix. NR Features for Programmers
+
+Most people will never need to load and examine NR features. Function `calculate_NRpars.m` does this for you.
+
+If you want to examine the NR feature variable format, execute
+```matlab
+>> load([base_dir 'group_blur\features\Y_unsharp_range\ccriq_AutumnMountains_A-4k_phon_1mp.mat'])
+```
+to obtain variable `data` with size (1,1,1,99). The first dimension is always one (1). The second dimension, time, is one unit long because CCRIQ contains images. The 3rd and 4th dimension hold the NR feature data, here a (1,99) vector. _Y_range_ splits each image into roughly 100 regions, using function [divide_100_blocks.m](Divide100Blocks).
+
+**ccriq_AutumnMountains_A-4k_phon_1mp** is the name `ccriq_dataset` uses for media file **AutumnMountains_A_phon_1mp.jpg**. The media name includes two pieces of information missing from the file name: the test name (CCRIQ) and whether the image was displayed on a 4K or HD monitor. See the [dataset structure](DatasetStructure) wiki page a discussion of media names.
