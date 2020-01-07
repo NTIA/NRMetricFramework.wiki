@@ -12,7 +12,6 @@ This repository does not contain images and videos. See the [subjective datasets
 
 ## Tutorials / Demos 
 - [Demo #1](Demo1) — get started
-- [Demo #1 Elaborated](Demo1Elaborated) — with extra information for programmers
 - [Demo #2](Demo2) — code NR parameters
 - [Demo #3](Demo3) — train NR metrics
 
