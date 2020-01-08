@@ -15,13 +15,13 @@ The NR parameters for this demo are available in `demo2.zip`, which should be un
 
 ## Option 1. Export Data to Spreadsheet
 
-Let us begin by calculating two parameters for the CCRIQ dataset. We will use **nrff_panIPS** and **nrff_unsharp**, which calculate features based on camera pan speed and the unsharp filter respectively. 
+Let us begin by calculating two parameters for the CCRIQ dataset. We will use **nrff_panIPS** and **nrff_blur**, which calculate features based on camera pan speed and blur respectively. 
 
 ```matlab
 >> load iqa_camera.mat;
 >> base_dir = 'C:\nr_data\';
 >> [NR_pars_panIPS] = calculate_NRpars(ccriq_dataset, base_dir, 'none', @nrff_panIPS);
->> [NR_pars_unsharp] = calculate_NRpars(ccriq_dataset, base_dir, 'none', @nrff_unsharp);
+>> [NR_pars_blur] = calculate_NRpars(ccriq_dataset, base_dir, 'none', @nrff_blur);
 ```
 
 Alternatively, unzip the contents of `demo1.zip` and `demo2.zip` into directory `C:\nr_data\`. 
@@ -31,21 +31,21 @@ Function [paramtomatrix](ParamToMatrix) exports parameter data into an Excel or 
 
 This call exports the parameter data and MOS scores into an excel file named "example.xls".
 ```matlab
->> paramtomatrix(ccriq_dataset, [NR_pars_panIPS, NR_pars_unsharp], [], "excel", "example.xls");
+>> paramtomatrix(ccriq_dataset, [NR_pars_panIPS, NR_pars_blur], [], "excel", "example.xls");
 ```
 
 Alternatively, this call exports the parameter data and MOS scores into a CSV file "example.csv"
 ```matlab
->> paramtomatrix(ccriq_dataset, [NR_pars_panIPS, NR_pars_unsharp], [], "csv", "example.csv");
+>> paramtomatrix(ccriq_dataset, [NR_pars_panIPS, NR_pars_blur], [], "csv", "example.csv");
 ```
 
 You can then use any language of choice to manipulate the data and preform model creation. Popular alternatives are **R**, **Python**, **Stata**, **MS-Excel**, etc. 
 
 ## Option 2. Export Data to MATLAB
 
-Function `paramtomatrix` also returns MATLAB variables with the same information as the Excel and CSV files created above. These variables provide a simplified interface to the information in `NR_pars_panIPS` and `NR_pars_unsharp`. This code also handles the issue of separating training data from verification data.  
+Function `paramtomatrix` also returns MATLAB variables with the same information as the Excel and CSV files created above. These variables provide a simplified interface to the information in `NR_pars_panIPS` and `NR_pars_blur`. This code also handles the issue of separating training data from verification data.  
 ```matlab
->> [Xtrain, Xtest, ytrain, ytest] = paramToMatrix(ccriq_dataset, [NR_pars_panIPS, NR_pars_unsharp], [], "none", "none");
+>> [Xtrain, Xtest, ytrain, ytest] = paramToMatrix(ccriq_dataset, [NR_pars_panIPS, NR_pars_blur], [], "none", "none");
 ```
 where:
 * `Xtrain` contains parameter data for all training media
@@ -58,7 +58,7 @@ Note that these variables lack parameter name labels. Consult the CSV or Excel f
 
 Function [compromise_NRpars.m](CompromiseNRpars) provides insights into interactions between [subjective datasets](SubjectiveDatasets), NR parameter weights, and the overall performance of an NR metric built from those NR parameters. 
 Let us build linear metrics using two parameters:
-* nrff_unsharp.m NR parameter 1, "unsharp"
+* nrff_blur.m NR parameter 1, "blur"
 * nrff_panIPS.m NR parameter 7, "PanSpeed"
 
 [compromise_NRpars.m](CompromiseNRpars) scales all MOSs and NR parameter values to [0..1] where 0 is best and 1 is worst.
@@ -66,7 +66,7 @@ The common scale helps us understand metric performance.
 Each linear metric coefficient is a fraction that indicates the importance of that NR parameter in the overall metric.
 
 ```matlab
->> compromise_NRpars([its4s_dataset its4s3_dataset its4s4_dataset konvid1k_dataset], base_dir, true, @nrff_unsharp, 1, true, @nrff_panIPS, 7, true)
+>> compromise_NRpars([its4s_dataset its4s3_dataset its4s4_dataset konvid1k_dataset], base_dir, true, @nrff_blur, 1, true, @nrff_panIPS, 7, true)
 ```
 
 NR parameters are specified in triples: pointer to NRFF function, the parameter number (see [analyze_NRpars.m](AnalyzeNRpars)), and a boolean indicating whether is positively correlated to MOS. 
@@ -203,7 +203,7 @@ This repository offers a research platform. We assume that, once a metric is dev
 The NRFF format is not optimal for this purpose, because the NR features and NR parameters must be re-calculated.
 
 This workflow offers an alternative: a function that computes a specific, known NR metric from NR parameters.
-Our goal is a function that is compatible ompatible with the no reference feature function (NRFF) specifications used by [analyze_NRpars.m](AnalyzeNRpars), [calculate_NRpars.m](CalculateNRpars), and [compromise_NRpars.m](CompromiseNRpars).
+Our goal is a function that is compatible with the no reference feature function (NRFF) specifications used by [analyze_NRpars.m](AnalyzeNRpars), [calculate_NRpars.m](CalculateNRpars), and [compromise_NRpars.m](CompromiseNRpars).
 
 Of the many NRFF function call options, a metric function only needs two:
 * 'group'
@@ -235,7 +235,7 @@ ans =
     {'white level'}    {'sharpness'}    {'panIPS'}    {'sawatch'}
 ```
 
-The 'compose' option calculates the NR metric from already calculated NR parameters. This code assumes that each NR parameter was calculated from an NRFF. For version 1 of Sawatch, the three NR parameters are calculated by `nrff_auto_enhancement.m`, `nrff_unsharp.m`, and `nrff_panIPS.m`.
+The 'compose' option calculates the NR metric from already calculated NR parameters. This code assumes that each NR parameter was calculated from an NRFF. For version 1 of Sawatch, the three NR parameters are calculated by `nrff_auto_enhancement.m`, `nrff_blur.m`, and `nrff_panIPS.m`.
 ```matlab
 >> base_dir = 'C:\nr_data\';
 >> metric_sawatch('compose', ccriq_dataset, base_dir);
