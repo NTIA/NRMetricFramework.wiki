@@ -144,15 +144,12 @@ The 'unsharp' group calculates spatial information NR features from color images
 Each image or video frame is divided into 100 blocks, each similar in sized. 
 The NR parameter uses the `image_size` input parameter in 'pars' mode to calculate a scaling factor that corrects for the reduced sensitivity of pixels in a 4K monitor compared to pixels in an HD monitor. 
 
-### nrff_unsharp.m
-The 'unsharp' group calculates spatial information NR features from the luma plane. 
-Each image or video frame is divided into 100 blocks, each similar in sized. 
-The NR parameter uses the `image_size` input parameter in 'pars' mode to calculate a scaling factor that corrects for the reduced sensitivity of pixels in a 4K monitor compared to pixels in an HD monitor. 
-
-### nrff_viqet.m
-The 'viqet' group calculates spatial information NR features from the luma plane.
-This function does not divide the image into blocks, but rather calculates statistics using all pixels. 
-This function calculates multiple NR features and NR parameters.
+### nrff_blur.m
+The `nrff_blur.m` function calculates multiple NR features and NR parameters.
+The 'blur' group calculates spatial information NR features from the luma plane that estimate sharpness and blur.
+The NR parameters that are based on the unsharp filter divide each image or video frame into 100 blocks, each similar in sized. 
+The `image_size` input parameter in 'pars' mode is used to calculate a scaling factor that corrects for the reduced sensitivity of pixels in a 4K monitor compared to pixels in an HD monitor. 
+The NR parameters that are based on the Laplacian and Sobel filters do not divide the image into blocks, but rather calculates statistics using all pixels. 
 
 ### nrff_PanIPS.m
 The 'PanIPS' group calculates temporal information (TI) NR features from the luma plane.
