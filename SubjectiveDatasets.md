@@ -28,13 +28,12 @@ These datasets contain images from consumer cameras. The impairments characteriz
 **Load** `iqa_camera.mat` for [dataset structure](DatasetStructure) variables
 
 ### **bid**
-The Blurred Image Database (BID) contains 585 photographs with camera impairments and diverse subject matter.
+The Blurred Image Database (BID) contains 582 photographs with camera impairments and diverse subject matter.
 * [Publication](https://ieeexplore.ieee.org/document/5492198), see section III
 * [Image Download](http://www02.smt.ufrj.br/~eduardo/ImageDatabase.htm)
 * Inexact experiment design&mdash;photographs chosen from a private collection, one DSLR 
 * Diverse subject matter 
 * MATLAB variable: bid_dataset
-    * Category 5 = blur (e.g., out-of-focus, un-blurrred, simple motion)
 
 ***
 
