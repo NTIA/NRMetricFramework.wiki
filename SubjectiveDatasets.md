@@ -73,7 +73,7 @@ The Camera Image Database 2013 (CID2013) explores the relationship between camer
 * Limited subject matter
 * Unusual subjective method 
 * MATLAB variable: cid2013_dataset
-    * Category = scene composition (8 scenes)
+    * Category5 = scene composition (8 scenes)
 
 ***
 
@@ -84,8 +84,8 @@ The Institute for Telecommunication Sciences Four Second Dataset Two (its4s2) su
 * Inexact experiment design&mdash;diverse selection of camera, subject matter, and camera capture impairments 
 * Diverse subject matter
 * MATLAB variable: its4s2_dataset
-    * Category 5 = camera type (phone/tablet, compact, DSLR, unknown)
-    * Category 6 = scene (29 broad categories)
+    * Category 4 = camera type (phone/tablet, compact, DSLR, unknown)
+    * Category 5 = scene (29 broad categories)
     * Category 7 = session name (14 options)
 
 ***
@@ -113,8 +113,8 @@ The its4s3 dataset contains 4 second videos depicting public safety scenarios, f
 * Exploratory experiment design&mdash;professional videographers recreate common camera capture problems  
 * Diverse subject matter
 * MATLAB variable: its4s3_dataset
-    * Category 5 = camera work (9 categories like helmet camera, handheld, or drone)
-    * Category 6 = camera impairment (24 broad categories)
+    * Category 4 = camera work (9 categories like helmet camera, handheld, or drone)
+    * Category 5 = camera impairment (24 broad categories)
     * Category 7 = session (6 public safety scenarios)
 
 ***
@@ -126,7 +126,7 @@ The its4s4 dataset evaluates a single impairment: camera pans. This challenge da
 * Exploratory experiment design&mdash;pans edited from professional footage, plus pans over high resolution photographs
 * Diverse subject matter
 * MATLAB variable: its4s4_dataset
-    * Category 5 =  filmed vs simulated
+    * Category 4 =  filmed vs simulated
 
 ***
 
@@ -156,12 +156,12 @@ The its4s dataset contains a simplified adaptive streaming bitrate ladder. The f
 * Diverse subject matter
 * MATLAB variable: its4s_dataset
     * Category 1 = camera capture vs compression
-    * Category 5 = video format (24fps vs 60fps)
-    * Category 6 = scene (4 broad categories that describe scene lighting) 
-    * Category 7 = system (original plus five compression bitrates)
+    * Category 4 = video format (24fps vs 60fps)
+    * Category 5 = scene (4 broad categories that describe scene lighting) 
+    * Category 6 = system (original plus five compression bitrates)
 
 ### **vqegHDcuts** and **vqegHDcutsPublic**
-This faux dataset was created from the Video Quality Experts Group (VQEG) HDTV tests. To better match the optimal criteria at the top of this page, each sequence was cut whenever the content or camera motion changed. The MOS of the entire sequence was assigned to each seement, which adds error to the MOSs. Sequences containing transmission errors were omitted. 
+This faux dataset was created from the Video Quality Experts Group (VQEG) HDTV tests. To better match the optimal criteria at the top of this page, each sequence was cut whenever the content or camera motion changed. The MOS of the entire sequence was assigned to each segment, which adds error to the MOSs. Sequences containing transmission errors were omitted. 
 
 Dataset variable `vqegHDcuts_dataset` includes media that are only available to people who participated in the original VQEG HD test. Dataset variable `vqegHDcutspublic_dataset` includes only media that are publicly available. 
 * [Publication #1](https://www.its.bldrdoc.gov/vqeg/projects/hdtv/hdtv.aspx)
@@ -201,6 +201,6 @@ The document image quality analysis (DIQA) dataset contains photographs of docum
 * MATLAB variable: **diqaF_dataset** = FineReader OCR
 * MATLAB variable: **diqaO_dataset** = Omni OCR
 * MATLAB variable: **diqaT_dataset** = Tesseract OCR
-    * Category 5 = scene (25 documents) 
+    * Category5 = scene (25 documents) 
 
 **Warning** after downloading Part1 and Part2, the images must be renamed and moved into a single directory with script `rename_DIQA.m`. 
