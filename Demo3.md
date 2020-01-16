@@ -190,7 +190,7 @@ The `parameter_names` option returns a cell array with each NR parameter and the
 >> metric_sawatch('parameter_names', image_datasets, base_dir)
 ans =
   1×4 cell array
-    {'white level'}    {'sharpness'}    {'panIPS'}    {'sawatch'}
+    {'WhiteLevel'}    {'Blur'}    {'PanSpeed'}    {'Sawatch'}
 ```
 
 The 'compose' option calculates the NR metric from already calculated NR parameters. This code assumes that each NR parameter was calculated from an NRFF. For version 1 of Sawatch, the three NR parameters are calculated by `nrff_auto_enhancement.m`, `nrff_blur.m`, and `nrff_panIPS.m`.
@@ -255,5 +255,4 @@ its4s2           corr =  0.58  rmse =  0.61  percentiles [ 1.61, 2.92, 3.08, 3.2
 average          corr =  0.58  rmse =  0.71
 pooled           corr =  0.56  rmse =  0.75  percentiles [ 1.45, 2.88, 3.06, 3.20, 3.57]
 ```
-
-Note that NR parameter **PanIPS** yields a constant value for images. 
+Note that NR parameter **PanSpeed** yields a constant value for images. 
