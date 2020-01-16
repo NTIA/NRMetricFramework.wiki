@@ -196,7 +196,7 @@ ans =
 The 'compose' option calculates the NR metric from already calculated NR parameters. This code assumes that each NR parameter was calculated from an NRFF. For version 1 of Sawatch, the three NR parameters are calculated by `nrff_auto_enhancement.m`, `nrff_blur.m`, and `nrff_panIPS.m`.
 ```matlab
 >> base_dir = 'C:\nr_data\';
->> metric_sawatch('compose', image_datasets, base_dir);
+>> metric_sawatch('compose', [bid_dataset ccriq_dataset cid2013_dataset cv_dataset its4s2_dataset], base_dir);
 ```
 
 The [metric_sawatch.m](MetricSawatch) code uses [calculate_NRpars.m](CalculateNRpars) to load the features for each dataset in turn.  
@@ -204,7 +204,7 @@ The NR parameter and NR metric data are saved by dataset to "C:\nr_data\group_sa
 
 Function `metric_sawatch.m` can now be passed into [analyze_NRpars.m](AnalyzeNRpars), [calculate_NRpars.m](CalculateNRpars), and [compromise_NRpars.m](CompromiseNRpars). For example:
 ```
->> analyze_NRpars(image_datasets, base_dir, @metric_sawatch);
+>> analyze_NRpars([bid_dataset ccriq_dataset cid2013_dataset cv_dataset its4s2_dataset], base_dir, @metric_sawatch);
 
 % Note: status information is omitted from this wiki
 
@@ -215,10 +215,9 @@ ccriq            corr =  0.33  rmse =  0.96  percentiles [ 0.00, 0.00, 0.00, 0.0
 cid2013          corr =  0.48  rmse =  0.79  percentiles [ 0.00, 0.00, 0.00, 0.00, 0.89]
 C&V              corr =  0.32  rmse =  0.68  percentiles [ 0.00, 0.00, 0.00, 0.00, 0.91]
 its4s2           corr =  0.20  rmse =  0.73  percentiles [ 0.00, 0.00, 0.00, 0.00, 0.90]
-LIVE-Wild        corr =  0.18  rmse =  0.80  percentiles [ 0.00, 0.00, 0.00, 0.00, 0.77]
 
-average          corr =  0.28  rmse =  0.83
-pooled           corr =  0.29  rmse =  0.85  percentiles [ 0.00, 0.00, 0.00, 0.00, 0.95]
+average          corr =  0.30  rmse =  0.83
+pooled           corr =  0.31  rmse =  0.86  percentiles [ 0.00, 0.00, 0.00, 0.00, 0.95]
 
 
 --------------------------------------------------------------
@@ -228,10 +227,9 @@ ccriq            corr =  0.66  rmse =  0.76  percentiles [ 0.23, 0.41, 0.52, 0.6
 cid2013          corr =  0.75  rmse =  0.60  percentiles [ 0.22, 0.39, 0.46, 0.53, 1.00]
 C&V              corr =  0.49  rmse =  0.63  percentiles [ 0.32, 0.42, 0.46, 0.52, 0.78]
 its4s2           corr =  0.60  rmse =  0.60  percentiles [ 0.25, 0.42, 0.48, 0.57, 0.85]
-LIVE-Wild        corr =  0.50  rmse =  0.71  percentiles [ 0.23, 0.40, 0.45, 0.52, 0.83]
 
-average          corr =  0.58  rmse =  0.70
-pooled           corr =  0.54  rmse =  0.74  percentiles [ 0.22, 0.42, 0.48, 0.57, 1.00]
+average          corr =  0.60  rmse =  0.69
+pooled           corr =  0.55  rmse =  0.75  percentiles [ 0.22, 0.42, 0.50, 0.58, 1.00]
 
 
 --------------------------------------------------------------
@@ -241,10 +239,9 @@ ccriq            corr =   NaN  rmse =   Inf  percentiles [ 0.08, 0.08, 0.08, 0.0
 cid2013          corr =   NaN  rmse =   Inf  percentiles [ 0.08, 0.08, 0.08, 0.08, 0.08]
 C&V              corr =   NaN  rmse =   Inf  percentiles [ 0.08, 0.08, 0.08, 0.08, 0.08]
 its4s2           corr =   NaN  rmse =   Inf  percentiles [ 0.08, 0.08, 0.08, 0.08, 0.08]
-LIVE-Wild        corr =  0.06  rmse =  0.82  percentiles [ 0.08, 0.08, 0.08, 0.08, 0.13]
 
 average          corr =   NaN  rmse =   Inf
-pooled           corr =  0.02  rmse =  0.88  percentiles [ 0.08, 0.08, 0.08, 0.08, 0.13]
+pooled           corr =   NaN  rmse =   Inf  percentiles [ 0.08, 0.08, 0.08, 0.08, 0.08]
 
 
 --------------------------------------------------------------
@@ -254,8 +251,7 @@ ccriq            corr =  0.64  rmse =  0.79  percentiles [ 1.45, 2.81, 3.02, 3.2
 cid2013          corr =  0.71  rmse =  0.63  percentiles [ 1.59, 2.99, 3.13, 3.26, 3.57]
 C&V              corr =  0.48  rmse =  0.63  percentiles [ 1.63, 3.02, 3.14, 3.20, 3.38]
 its4s2           corr =  0.58  rmse =  0.61  percentiles [ 1.61, 2.92, 3.08, 3.20, 3.53]
-LIVE-Wild        corr =  0.50  rmse =  0.71  percentiles [ 1.89, 3.01, 3.14, 3.24, 3.55]
 
-average          corr =  0.57  rmse =  0.71
-pooled           corr =  0.55  rmse =  0.74  percentiles [ 1.45, 2.91, 3.08, 3.21, 3.57]
+average          corr =  0.58  rmse =  0.71
+pooled           corr =  0.56  rmse =  0.75  percentiles [ 1.45, 2.88, 3.06, 3.20, 3.57]
 ```
