@@ -116,18 +116,15 @@ The third input argument is `false` because the NR parameters 1, 2, and 3 in `me
 
 ```matlab
 >> load iqa_camera.mat;
->> load vqa_camera.mat;
->> image_datasets = [bid_dataset ccriq_dataset cid2013_dataset cv_dataset its4s2_dataset livewild_dataset ];
->> video_datasets = [its4s_dataset its4s3_dataset its4s4_dataset konvid1k_dataset];
->> consumer_datasets = [image_datasets video_dataset];
->> compromise_NRpars(consumer_datasets, base_dir, false, @metric_sawatch, 1, true, @metric_sawatch, 2, true, @metric_sawatch, 3, true)
+>> compromise_NRpars([bid_dataset ccriq_dataset cid2013_dataset cv_dataset its4s2_dataset ], base_dir, false, @nrff_panIPS, 7, true, @nrff_blur, 2, true, @nrff_auto_enhancement, 1, true)
 
 % Note: status information is omitted from this wiki
 
 Parameter List:
-1  white level
-2  sharpness
-3  panIPS
+1  PanSpeed
+2  viqet-sharpness
+3  white level
+
 
 MOS scaled so 0 = best, 1 = worst
 
@@ -135,66 +132,30 @@ parameters NOT scaled. Assume already on [0..1] scale
 
 Parameter to parameter correlations, pooled data
     1     2     3    
-1   1.00  0.30  0.05 
-2   0.30  1.00  0.25 
-3   0.05  0.25  1.00 
+1   1.00 -0.00 -0.00 
+2  -0.00  1.00  0.26 
+3  -0.00  0.26  1.00 
 
 
 Parameter to dataset correlations
                        1     2     3    
-                 bid   0.16  0.47  0.00 
-               ccriq   0.33  0.66  0.00 
-             cid2013   0.48  0.75  0.00 
-                 C&V   0.32  0.49 -0.00 
-              its4s2   0.20  0.60  0.00 
-           LIVE-Wild   0.18  0.50  0.06 
-               its4s   0.00  0.31  0.10 
-              its4s3   0.31  0.50  0.35 
-              its4s4  -0.02  0.51  0.79 
-            konvid1k   0.34  0.28  0.34 
-              pooled   0.26  0.43  0.11 
+                 bid  -0.00 -0.47 -0.16 
+               ccriq  -0.00 -0.67 -0.33 
+             cid2013   0.00 -0.74 -0.48 
+                 C&V   0.00 -0.46 -0.32 
+              its4s2  -0.00 -0.61 -0.20 
+              pooled   0.00 -0.56 -0.31 
 
 
 Linear metric weights and performance, when trained separately on each dataset
-                 bid    0.35 * par1 +  1.05 * par2 +  0.00 * par3 + -0.21  ( 0.49 correlation)
-               ccriq    0.17 * par1 +  1.21 * par2 +  0.00 * par3 + -0.13  ( 0.67 correlation)
-             cid2013    0.15 * par1 +  1.44 * par2 +  0.00 * par3 + -0.17  ( 0.75 correlation)
-                 C&V    0.16 * par1 +  0.89 * par2 +  0.00 * par3 +  0.07  ( 0.50 correlation)
-              its4s2    0.14 * par1 +  0.97 * par2 +  0.00 * par3 + -0.07  ( 0.60 correlation)
-           LIVE-Wild    0.26 * par1 +  0.99 * par2 +  3.38 * par3 + -0.32  ( 0.51 correlation)
-               its4s   -0.11 * par1 +  0.57 * par2 +  0.06 * par3 +  0.05  ( 0.31 correlation)
-              its4s3    0.12 * par1 +  0.67 * par2 +  0.36 * par3 + -0.05  ( 0.57 correlation)
-              its4s4   -0.13 * par1 +  0.44 * par2 +  0.77 * par3 + -0.18  ( 0.81 correlation)
-            konvid1k    0.29 * par1 +  0.17 * par2 +  0.30 * par3 +  0.30  ( 0.49 correlation)
-              pooled    0.24 * par1 +  0.68 * par2 +  0.01 * par3 +  0.07  ( 0.46 correlation)
+                 bid    0.29 * par1 + -0.11 * par2 + -0.00 * par3 +  0.00  ( 0.49 correlation)
+               ccriq    0.30 * par1 + -0.14 * par2 + -0.00 * par3 +  0.00  ( 0.68 correlation)
+             cid2013    0.33 * par1 + -0.16 * par2 + -0.00 * par3 +  0.00  ( 0.74 correlation)
+                 C&V    0.26 * par1 + -0.08 * par2 + -0.00 * par3 +  0.00  ( 0.49 correlation)
+              its4s2    0.24 * par1 + -0.10 * par2 + -0.00 * par3 +  0.00  ( 0.61 correlation)
+              pooled    0.28 * par1 + -0.10 * par2 + -0.00 * par3 +  0.00  ( 0.58 correlation)
 
 Skipping weighted compromise; this analysis requires exactly two parameters
-```
-
-Compare this performance to the weights chosen for version 1 of metric Sawatch, which is stored in parameter 4.
-Three important trends may be observed. 
-First, `compromise_NRpars.m` (above) has slightly higher correlations for each dataset, because weights are allowed to change; while `analyze_NRpars.m` (below) has slightly lower correlations for each dataset, using fixed linear weights. 
-Second, the "pooled" statistic reported last by `analyze_NRpars.m` plummets. 
-The image datasets and video datasets use the [1..5] MOS scale differently, and so the strategy of "pooling without scaling" fails spectacularly. 
-Third, metric Sawatch has unusually low accuracy for dataset ITS4S, because this dataset focuses on compression artifacts that are not explained by version 1 of metric Sawatch.
-
-```matlab
->> analyze_NRpars([image_datasets video_datasets], base_dir, @metric_sawatch, 'par', 4);
-
-4) sawatch 
-bid              corr =  0.48  rmse =  0.89  percentiles [ 2.14, 2.78, 2.94, 3.06, 3.43]
-ccriq            corr =  0.64  rmse =  0.79  percentiles [ 1.45, 2.81, 3.02, 3.22, 3.55]
-cid2013          corr =  0.71  rmse =  0.63  percentiles [ 1.59, 2.99, 3.13, 3.26, 3.57]
-C&V              corr =  0.48  rmse =  0.63  percentiles [ 1.63, 3.02, 3.14, 3.20, 3.38]
-its4s2           corr =  0.58  rmse =  0.61  percentiles [ 1.61, 2.92, 3.08, 3.20, 3.53]
-LIVE-Wild        corr =  0.50  rmse =  0.71  percentiles [ 1.89, 3.01, 3.14, 3.24, 3.55]
-its4s            corr =  0.22  rmse =  0.75  percentiles [ 0.92, 2.49, 2.77, 2.98, 3.53]
-its4s3           corr =  0.54  rmse =  0.64  percentiles [ 0.09, 2.16, 2.50, 2.83, 3.31]
-its4s4           corr =  0.80  rmse =  0.52  percentiles [ 0.44, 1.49, 1.99, 2.44, 3.41]
-konvid1k         corr =  0.46  rmse =  0.57  percentiles [ 0.10, 2.29, 2.73, 2.99, 3.54]
-
-average          corr =  0.54  rmse =  0.67
-pooled           corr =  0.08  rmse =  0.83  percentiles [ 0.09, 2.70, 2.97, 3.15, 3.69]
 ```
 
 ## Option 4: Implement a NR Metric
@@ -215,21 +176,18 @@ Plus a new interface option:
 To demonstrate, we will use the CCRIQ dataset described by `ccriq_dataset` and version 1 of [metric_sawatch.m](MetricSawatch). Begin by loading the dataset structures and initializing variables:
 ```matlab
 >> load iqa_camera.mat;
->> load vqa_camera.mat;
 >> image_datasets = [bid_dataset ccriq_dataset cid2013_dataset cv_dataset its4s2_dataset livewild_dataset ];
->> video_datasets = [its4s_dataset its4s3_dataset its4s4_dataset konvid1k_dataset];
->> consumer_datasets = [image_datasets video_dataset];
 ```
 
 The 'group' option returns a short string that uniquely identifies this group of NR parameters and NR metric.
 ```matlab
->> metric_sawatch('group', consumer_datasets, base_dir)
+>> metric_sawatch('group', image_datasets, base_dir)
 ans =
     'sawatch'
 ```
 The `parameter_names` option returns a cell array with each NR parameter and the NR metric. The three NR parameters are scaled to [0..1] and copied into Sawatch's data file. Thus, their values are available to provide RCA. 
 ```matlab
->> metric_sawatch('parameter_names', consumer_datasets, base_dir)
+>> metric_sawatch('parameter_names', image_datasets, base_dir)
 ans =
   1×4 cell array
     {'white level'}    {'sharpness'}    {'panIPS'}    {'sawatch'}
@@ -238,8 +196,66 @@ ans =
 The 'compose' option calculates the NR metric from already calculated NR parameters. This code assumes that each NR parameter was calculated from an NRFF. For version 1 of Sawatch, the three NR parameters are calculated by `nrff_auto_enhancement.m`, `nrff_blur.m`, and `nrff_panIPS.m`.
 ```matlab
 >> base_dir = 'C:\nr_data\';
->> metric_sawatch('compose', ccriq_dataset, base_dir);
+>> metric_sawatch('compose', image_datasets, base_dir);
 ```
 
 The [metric_sawatch.m](MetricSawatch) code uses [calculate_NRpars.m](CalculateNRpars) to load the features for each dataset in turn.  
 The NR parameter and NR metric data are saved by dataset to "C:\nr_data\group_sawatch\" as explained in [Demo #1](Demo1). 
+
+Function `metric_sawatch.m` can now be passed into [analyze_NRpars.m](AnalyzeNRpars), [calculate_NRpars.m](CalculateNRpars), and [compromise_NRpars.m](CompromiseNRpars). For example:
+```
+>> analyze_NRpars(image_datasets, base_dir, @metric_sawatch);
+
+% Note: status information is omitted from this wiki
+
+--------------------------------------------------------------
+1) WhiteLevel 
+bid              corr =  0.16  rmse =  1.00  percentiles [ 0.00, 0.00, 0.00, 0.00, 0.83]
+ccriq            corr =  0.33  rmse =  0.96  percentiles [ 0.00, 0.00, 0.00, 0.00, 0.95]
+cid2013          corr =  0.48  rmse =  0.79  percentiles [ 0.00, 0.00, 0.00, 0.00, 0.89]
+C&V              corr =  0.32  rmse =  0.68  percentiles [ 0.00, 0.00, 0.00, 0.00, 0.91]
+its4s2           corr =  0.20  rmse =  0.73  percentiles [ 0.00, 0.00, 0.00, 0.00, 0.90]
+LIVE-Wild        corr =  0.18  rmse =  0.80  percentiles [ 0.00, 0.00, 0.00, 0.00, 0.77]
+
+average          corr =  0.28  rmse =  0.83
+pooled           corr =  0.29  rmse =  0.85  percentiles [ 0.00, 0.00, 0.00, 0.00, 0.95]
+
+
+--------------------------------------------------------------
+2) Blur 
+bid              corr =  0.49  rmse =  0.88  percentiles [ 0.30, 0.49, 0.55, 0.63, 0.83]
+ccriq            corr =  0.66  rmse =  0.76  percentiles [ 0.23, 0.41, 0.52, 0.61, 0.85]
+cid2013          corr =  0.75  rmse =  0.60  percentiles [ 0.22, 0.39, 0.46, 0.53, 1.00]
+C&V              corr =  0.49  rmse =  0.63  percentiles [ 0.32, 0.42, 0.46, 0.52, 0.78]
+its4s2           corr =  0.60  rmse =  0.60  percentiles [ 0.25, 0.42, 0.48, 0.57, 0.85]
+LIVE-Wild        corr =  0.50  rmse =  0.71  percentiles [ 0.23, 0.40, 0.45, 0.52, 0.83]
+
+average          corr =  0.58  rmse =  0.70
+pooled           corr =  0.54  rmse =  0.74  percentiles [ 0.22, 0.42, 0.48, 0.57, 1.00]
+
+
+--------------------------------------------------------------
+3) PanSpeed 
+bid              corr =   NaN  rmse =   Inf  percentiles [ 0.08, 0.08, 0.08, 0.08, 0.08]
+ccriq            corr =   NaN  rmse =   Inf  percentiles [ 0.08, 0.08, 0.08, 0.08, 0.08]
+cid2013          corr =   NaN  rmse =   Inf  percentiles [ 0.08, 0.08, 0.08, 0.08, 0.08]
+C&V              corr =   NaN  rmse =   Inf  percentiles [ 0.08, 0.08, 0.08, 0.08, 0.08]
+its4s2           corr =   NaN  rmse =   Inf  percentiles [ 0.08, 0.08, 0.08, 0.08, 0.08]
+LIVE-Wild        corr =  0.06  rmse =  0.82  percentiles [ 0.08, 0.08, 0.08, 0.08, 0.13]
+
+average          corr =   NaN  rmse =   Inf
+pooled           corr =  0.02  rmse =  0.88  percentiles [ 0.08, 0.08, 0.08, 0.08, 0.13]
+
+
+--------------------------------------------------------------
+4) Sawatch 
+bid              corr =  0.50  rmse =  0.88  percentiles [ 2.15, 2.79, 2.96, 3.07, 3.43]
+ccriq            corr =  0.64  rmse =  0.79  percentiles [ 1.45, 2.81, 3.02, 3.22, 3.55]
+cid2013          corr =  0.71  rmse =  0.63  percentiles [ 1.59, 2.99, 3.13, 3.26, 3.57]
+C&V              corr =  0.48  rmse =  0.63  percentiles [ 1.63, 3.02, 3.14, 3.20, 3.38]
+its4s2           corr =  0.58  rmse =  0.61  percentiles [ 1.61, 2.92, 3.08, 3.20, 3.53]
+LIVE-Wild        corr =  0.50  rmse =  0.71  percentiles [ 1.89, 3.01, 3.14, 3.24, 3.55]
+
+average          corr =  0.57  rmse =  0.71
+pooled           corr =  0.55  rmse =  0.74  percentiles [ 1.45, 2.91, 3.08, 3.21, 3.57]
+```
