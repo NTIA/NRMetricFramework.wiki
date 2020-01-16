@@ -255,3 +255,5 @@ its4s2           corr =  0.58  rmse =  0.61  percentiles [ 1.61, 2.92, 3.08, 3.2
 average          corr =  0.58  rmse =  0.71
 pooled           corr =  0.56  rmse =  0.75  percentiles [ 1.45, 2.88, 3.06, 3.20, 3.57]
 ```
+
+Note that NR parameter **PanIPS** yields a constant value for images. 
