@@ -6,7 +6,6 @@ We propose NR metric Sawatch version 1 as the basis for a series of NR metrics t
 We suggest this name for a family of NR metrics as analogy for collaboration.
 We tackle a difficult task, where we hope to produce NR metrics with higher and higher accuracy. 
 
-## Standard NR Metric Interface
 ```
 SYNTAX
   [feature_group]     = feature_function('group')
