@@ -39,8 +39,8 @@ This repository does not contain images and videos. See the [subjective datasets
 - [read_avi.m](ReadAvi) — read an uncompressed AVI file
 - [read_media.m](ReadMedia) — read a dataset's media
 - [rgb2ycbcr_double.m](rgb2ycbcr_double) — color space conversion: RGB to YCbCr
-- write_avi.m — write a video to an uncompressed AVI file
-- ycbcr2rgb_double.m — color space conversion: YCbCr to RGB
+[comment]: <- write_avi.m — write a video to an uncompressed AVI file>
+[comment]: <- ycbcr2rgb_double.m — color space conversion: YCbCr to RGB>
 
 ## Image Processing Functions
 - [divide_100_blocks.m](Divide100Blocks) — specify 100 regions, roughly equal in size
