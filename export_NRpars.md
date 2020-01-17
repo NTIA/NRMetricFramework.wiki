@@ -71,11 +71,11 @@ to facilitate model development in other frameworks and programming languages.
 
 ## Details
 
-`paramToMatrix` works generally by iteratively building a matrix from each NR_pars by pulling
+`export_NRpars` works generally by iteratively building a matrix from each NR_pars by pulling
 out the data for each parameter and appending the data as a column in the matrix. The MOS scores are pulled 
 directly from the dataset structure and is returned as a vector. 
 
-`paramToMatrix` will also read from the dataset structure whether the corresponding row is training or verification
+`export_NRpars` will also read from the dataset structure whether the corresponding row is training or verification
 data. Verification and testing are used interchangeably in the documentation. The resulting X and y matrices are then split and returned as `Xtrain, Xtest, ytrain, ytest` respectively. This is done to facilitate proper procedures for training and testing models. 
 
 The user is expected to use the training matrices to train the model and the testing matrices to verify the model.
