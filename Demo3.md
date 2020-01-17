@@ -196,13 +196,18 @@ ans =
 The 'compose' option calculates the NR metric from already calculated NR parameters. This code assumes that each NR parameter was calculated from an NRFF. For version 1 of Sawatch, the three NR parameters are calculated by `nrff_auto_enhancement.m`, `nrff_blur.m`, and `nrff_panIPS.m`.
 ```matlab
 >> base_dir = 'C:\nr_data\';
->> metric_sawatch('compose', [bid_dataset ccriq_dataset cid2013_dataset cv_dataset its4s2_dataset], base_dir);
+>> NRpars = metric_sawatch('compose', [bid_dataset ccriq_dataset cid2013_dataset cv_dataset its4s2_dataset], base_dir);
+```
+
+Alternatively, NR metrics can be calculated using [calculate_NRpars.m](CalculateNRpars).
+```
+>> NRpars = calculate_NRpars([bid_dataset ccriq_dataset cid2013_dataset cv_dataset its4s2_dataset], base_dir, 'none', @metric_sawatch);
 ```
 
 The [metric_sawatch.m](MetricSawatch) code uses [calculate_NRpars.m](CalculateNRpars) to load the features for each dataset in turn.  
 The NR parameter and NR metric data are saved by dataset to "C:\nr_data\group_sawatch\" as explained in [Demo #1](Demo1). 
 
-Function `metric_sawatch.m` can now be passed into [analyze_NRpars.m](AnalyzeNRpars), [calculate_NRpars.m](CalculateNRpars), and [compromise_NRpars.m](CompromiseNRpars). For example:
+Function `metric_sawatch.m` can now be passed into [analyze_NRpars.m](AnalyzeNRpars) and [compromise_NRpars.m](CompromiseNRpars). For example:
 ```
 >> analyze_NRpars([bid_dataset ccriq_dataset cid2013_dataset cv_dataset its4s2_dataset], base_dir, @metric_sawatch);
 
