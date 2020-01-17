@@ -6,6 +6,37 @@ We propose NR metric Sawatch version 1 as the basis for a series of NR metrics t
 We suggest this name for a family of NR metrics as analogy for collaboration.
 We tackle a difficult task, where we hope to produce NR metrics with higher and higher accuracy. 
 
+## Standard NR Metric Interface
+```
+SYNTAX
+  [feature_group]     = feature_function('group')
+  [parameter_names]   = feature_function('parameter_names')
+  [read_mode]         = feature_function('read_mode')
+  [par_data]          = feature_function('compose', nr_dataset, base_dir);
+SEMANTICS
+  Where NRFF takes as input images or videos and outputs NR features and  
+  NR parameters, this NR metric takes as input NR parameters and outputs
+  NR metrics. 
+
+'feature_group' mode returns the feature names
+  Output
+      feature_group = char array (short) uniquely identifying this group
+          of features and parameters. 
+
+'parameter_names' mode returns the parameter names
+  Output
+      parameter_names = cell array with parameter names
+
+'read_mode' = 'metric'
+      Function calculate_NRpars.m uses this value ('metric') to select
+      the alternate execution path.
+
+'compose' mode  calculates the NR metric.
+  Output:
+      [par_data] = array, containing the value for each NR parameter or
+                   NR metric
+```
+
 ## Usage
 The `metric_sawatch.m` code also provides an example illustrating how to write a metric function that is compatible with the analysis functions [analyze_NRpars.m](AnalyzeNRpars) and [compromise_NRpars.m](CompromiseNRpars). 
 
@@ -19,7 +50,7 @@ The expected workflow is as follows:
 
 The data flow is: images / videos --> NR features --> NR parameters --> NR metric. 
 
-**Warning:** `metric_sawatch.m` is **not** compatible with [calculate_NRpars.m](CalculateNRpars).
+NR metrics can be calculated with using either the 'compose' mode or [calculate_NRpars.m](CalculateNRpars).
 
 ## Details
 ### Satatch Version 1
