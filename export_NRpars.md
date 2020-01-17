@@ -65,7 +65,7 @@ Output
 
 # Usage
 
-`paramToMatrix` is intended to accommodate different user preferences for model building and to leverage MATLAB's full statistical modeling libraries. `paramToMatrix` converts a given data set and multiple parameter structures calculated from that dataset into four matrices. These matrices can then be used by any other MATLAB libraries or can be exported using the optional string arguments to either Excel or CSV formats respectively. This is intended
+`export_NRpars` is intended to accommodate different user preferences for model building and to leverage MATLAB's full statistical modeling libraries. `export_NRpars` converts a given data set and multiple parameter structures calculated from that dataset into four matrices. These matrices can then be used by any other MATLAB libraries or can be exported using the optional string arguments to either Excel or CSV formats respectively. This is intended
 to facilitate model development in other frameworks and programming languages.
 
 
