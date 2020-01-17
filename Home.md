@@ -31,7 +31,7 @@ This repository does not contain images and videos. See the [subjective datasets
 
 ## Exporting Functions
 - [export_dataset.m](ExportDataset)
-- [paramToMatrix.m](ParamToMatrix)
+- [export_NRpars.m](export_NRpars)
 
 ## Media Functions 
 - [convert_media.m](ConvertMedia) — convert videos to uncompressed AVI
