@@ -27,25 +27,25 @@ Let us begin by calculating two parameters for the CCRIQ dataset. We will use **
 Alternatively, unzip the contents of `demo1.zip` and `demo2.zip` into directory `C:\nr_data\`. 
 The important thing is to have parameters calculated that strictly adhere to the format specified in [calculate_NRpars.m](CalculateNRpars). If the parameters have already been calculated, `calculate_NRpars.m` will load the data and return quickly. 
 
-Function [paramtomatrix](ParamToMatrix) exports parameter data into an Excel or CSV file. This is the recommended method for building metrics in MATLAB. 
+Function [export_NRpars](export_NRpars) exports parameter data into an Excel or CSV file. This is the recommended method for building metrics in MATLAB. 
 
 This call exports the parameter data and MOS scores into an excel file named "example.xls".
 ```matlab
->> paramtomatrix(ccriq_dataset, [NR_pars_panIPS, NR_pars_blur], [], "excel", "example.xls");
+>> export_NRpars(ccriq_dataset, [NR_pars_panIPS, NR_pars_blur], [], "excel", "example.xls");
 ```
 
 Alternatively, this call exports the parameter data and MOS scores into a CSV file "example.csv"
 ```matlab
->> paramtomatrix(ccriq_dataset, [NR_pars_panIPS, NR_pars_blur], [], "csv", "example.csv");
+>> export_NRpars(ccriq_dataset, [NR_pars_panIPS, NR_pars_blur], [], "csv", "example.csv");
 ```
 
 You can then use any language of choice to manipulate the data and preform model creation. Popular alternatives are **R**, **Python**, **Stata**, **MS-Excel**, etc. 
 
 ## Option 2. Export Data to MATLAB
 
-Function `paramtomatrix` also returns MATLAB variables with the same information as the Excel and CSV files created above. These variables provide a simplified interface to the information in `NR_pars_panIPS` and `NR_pars_blur`. This code also handles the issue of separating training data from verification data.  
+Function `export_NRpars` also returns MATLAB variables with the same information as the Excel and CSV files created above. These variables provide a simplified interface to the information in `NR_pars_panIPS` and `NR_pars_blur`. This code also handles the issue of separating training data from verification data.  
 ```matlab
->> [Xtrain, Xtest, ytrain, ytest] = paramToMatrix(ccriq_dataset, [NR_pars_panIPS, NR_pars_blur], [], "none", "none");
+>> [Xtrain, Xtest, ytrain, ytest] = export_NRpars(ccriq_dataset, [NR_pars_panIPS, NR_pars_blur], [], "none", "none");
 ```
 where:
 * `Xtrain` contains parameter data for all training media
