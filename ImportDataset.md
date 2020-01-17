@@ -75,7 +75,7 @@ NR metrics may yield invalid analyses when applied to this region.
 Thus, dataset structure specifies a valid region for each media (see media struct fields valid_top, valid_left, valid_bottom, and valid_right).
 Display_rows and display_cols also impacts the valid region, which is automatically calculated for videos.
 
-Images typically do not have an invalid border of black pixels. The valid region defaults to the entire image.
+Images typically do not have an invalid border of black pixels. The valid region defaults to the entire image, upscaled or down-scaled to the target display (i.e., display_rows and display_cols).
 To calculate valid region for image datasets, see function [valid_region_search_no_safety](ValidRegionSearchNoSafety)
 
 ### Subjective Scores
