@@ -7,6 +7,7 @@ We suggest this name for a family of NR metrics as analogy for collaboration.
 We tackle a difficult task, where we hope to produce NR metrics with higher and higher accuracy. 
 
 ## SYNTAX
+The standard NR metric interface is specified on the [calculate_NRpars.m](CalculateNRpars) wiki page. Scroll down to the **Variant NR Feature Function Interface for NR Metrics**.
 
 ## Usage
 The `metric_sawatch.m` code also provides an example illustrating how to write a metric function that is compatible with the analysis functions [analyze_NRpars.m](AnalyzeNRpars) and [compromise_NRpars.m](CompromiseNRpars). 
