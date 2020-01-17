@@ -1,53 +1,36 @@
-# MATLAB function `paramToMatrix.m`
+# MATLAB function `export_NRpars.m`
 
 ## Inline Documentation
 
 ```
-PARAMTOMATRIX
+ EXPORT_NRPARS
 
-  Function that returns the MOS scores in a 1 * N matrix named Y and also a
-  matrix of features in a N * M matrix named X. The function can also
-  export the matrices as training and testing datasets using optional
-  string parameters.
+   Write NR parameters or NR metrics and MOSs to a spreadsheet or matrix
 
+ SYNTAX
 
-Syntax:
+ [Xtrain, Xverify, ytrain, yverify] = export_NRpars(dataset, param_structs,
+           param_list, format, fname);
+ 
+ SEMANTICS
 
-[Xtrain, Xtest, ytrain, ytest] = paramToMatrix(Example_Dataset, [NR_pars1, NR_pars2, NR_pars3, ...]
-, [Parm1, Param2, ...], "none", "none")
+  The dataset structures and NR parameter structures are complex.
+   
+  This function exports just the data needed to train or test a parameter
+  or metric. Data are formatted into matrixes and exported.
+  Four matrices are returned (Xtrain, Xtest, ytrain, and ytest) to
+  facilitate proper separation of training and verification data.
 
-[Xtrain, Xtest, ytrain, ytest] = paramToMatrix(Example_Dataset, [NR_pars1, NR_pars2, NR_pars3, ...]
-, [Parm1, Param2, ...], "csv", "test.csv")
-
-[Xtrain, Xtest, ytrain, ytest] = paramToMatrix(Example_Dataset, [NR_pars1, NR_pars2, NR_pars3, ...]
-, [Parm1, Param2, ...], "excel", "test.xls")
-
-Semantics:
-
-  This function internally combines values as a matrix and then exports 
-  out the columns as X and Y accordingly. This function is intended to 
-  export parameter data and mos  data into matrix form for the user. 
-  This is mainly because it is standard to manipulate training and response 
-  data in matrix form. Furthermore, this  function can be used with 
-  MATLAB's writematrix.m function to export any feature  and reponse matrix 
-  into a csv file. Then the csv can be read by any other programming 
-  language/framework of the user's choice.
-
-  We note that the function returns four matrices. Xtrain, Xtest, ytrain
-  and ytest. This is to facilitate proper seperation of trianing and
-  testing data.
-
-Arguments
+ Arguments
 
    dataset: The dataset from which all param_structs are computed from.
+   The current program currently only works with one dataset. 
 
-   [NR_pars1, NR_pars2, ... NR_parsN]: The array of parameter structures (usually named NRpars)
-   that are being considered.
+   param_structs: one or more parameter structures (a vector).
 
-   [Param1, Param2, Param3 ...]: The array of strings which correspond to the desired
+   param_list: The array of strings which correspond to the desired
    parameters within the param_structs array. Input as an empty array ([])
    if all parameters in all structs are desired.
-   dataset: The dataset from which all param_structs are computed from.
 
    format: The format the user would like to export the matrices as.
    Options are "csv" and "excel" for csv and excel files respectively. The
@@ -55,14 +38,28 @@ Arguments
 
    fname: The filename the user would like to export the matrices as. If
    the option "none" is inputted, this parameter does not matter. If "csv"
-   is chosen, then the prefixes "test_" and "train_" will be prepended.
+   is chosen, then the prefixes "test_" and "train_" will be prepended. 
 
 Output
 
   Xtrain: The feature matrix for training
-  Xtest: The feature matrix for testing
+  Xverify: The feature matrix for verification
   ytrain: The MOS vector for training
-  ytest: The MOS vector for testing
+  ytest: The MOS vector for verification
+   
+ Examples:
+
+ return all parameters from NR_pars1 as MATLAB variables
+ [Xtrain, Xverify, ytrain, yverify] = export_NRpars(Example_Dataset, NR_pars1, ...
+      [], "none", "none")
+
+  save five parametes from three different parameter structs to a CSV file
+  and return the same data to MATLAB variables.
+ [Xtrain, Xverify, ytrain, yverify] = export_NRpars(Example_Dataset, ...
+       [NR_pars1, NR_pars2, NR_pars3], [Parm1, Param2, Param3, Param4, Param5], "csv", "test.csv")
+
+ save one parameter to an Excel spreadsheet
+ export_NRpars(Example_Dataset, NR_pars1, Parm1, "excel", "test.xls")
 
 ```
 
