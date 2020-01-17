@@ -49,7 +49,9 @@ This repository does not contain images and videos. See the [subjective datasets
 - filter_sobel.m — Sobel filter
 - filter_si_hv_adapt.m — large edge [spatial information (SI) filter](https://www.its.bldrdoc.gov/resources/video-quality-research/guides-and-tutorials/spatial-information-si-filter.aspx)
 - filter_smooth.m — bandpass filter with characteristics similar to SI filter used by filter_si_hv_adapt.m
-- image_scale.m — scale image to monitor used during subjective test
+
+[comment]: <> (- image_scale.m — scale image to monitor used during subjective test)
+
 - [st_statistic.m](STstatistic)
 - [valid_region_search_nosafety.m](ValidRegionSearchNoSafety)
 
