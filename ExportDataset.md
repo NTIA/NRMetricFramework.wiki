@@ -5,7 +5,7 @@ EXPORT_DATASET
 Inline Documentation:
  SYNTAX
 
-   `export_dataset(nr_dataset, filename)`
+   export_dataset(nr_dataset, filename)
 
  SEMANTICS
 
