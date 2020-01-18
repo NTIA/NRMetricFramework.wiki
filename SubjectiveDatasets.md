@@ -87,6 +87,7 @@ The Institute for Telecommunication Sciences Four Second Dataset Two (its4s2) su
     * Category 5 = camera type (phone/tablet, compact, DSLR, unknown)
     * Category 6 = scene (29 broad categories)
     * Category 7 = subject matter topics (14 options)
+    * Category 8 = session (15 session themes)
 
 
 ***
