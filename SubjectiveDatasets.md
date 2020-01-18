@@ -84,9 +84,10 @@ The Institute for Telecommunication Sciences Four Second Dataset Two (its4s2) su
 * Inexact experiment design&mdash;diverse selection of camera, subject matter, and camera capture impairments 
 * Diverse subject matter
 * MATLAB variable: its4s2_dataset
-    * Category 4 = camera type (phone/tablet, compact, DSLR, unknown)
-    * Category 5 = scene (29 broad categories)
-    * Category 7 = session name (14 options)
+    * Category 5 = camera type (phone/tablet, compact, DSLR, unknown)
+    * Category 6 = scene (29 broad categories)
+    * Category 7 = subject matter topics (14 options)
+
 
 ***
 
