@@ -45,10 +45,10 @@ The Consumer Content Resolution and Image Quality Dataset (CCRIQ) explores the r
 * Rigorous experiment design&mdash;identical scene compositions photographed with multiple cameras
 * Carefully balanced subject matter
 * MATLAB variable: ccriq_dataset
-    * Category 4 = resolution (HD vs 4K)
-    * Category 5 = camera type (phone & tablet, compact, DSLR)
-    * Category 6 = lighting (full sun, indoor, dim, night)
-    * Category 7 = camera model (23 cameras)
+    * Category 4 = monitor resolution (HD vs 4K)
+    * Category 5 = lighting (full sun, indoor, dim, night)
+    * Category 6 = camera model (23 cameras)
+    * Category 7 = camera type (phone & tablet, compact, DSLR)
     * Category 8 = scene composition (18 scenes)
 
 ***
