@@ -66,47 +66,51 @@ The common scale helps us understand metric performance.
 Each linear metric coefficient is a fraction that indicates the importance of that NR parameter in the overall metric.
 
 ```matlab
->> compromise_NRpars([its4s_dataset its4s3_dataset its4s4_dataset konvid1k_dataset], base_dir, true, @nrff_blur, 1, true, @nrff_panIPS, 7, true)
+>> compromise_NRpars([bid_dataset ccriq_dataset cid2013_dataset cv_dataset its4s2_dataset], base_dir, true, @nrff_blur, 1, true, @nrff_blur, 2, true)
 ```
 
 NR parameters are specified in triples: pointer to NRFF function, the parameter number (see [analyze_NRpars.m](AnalyzeNRpars)), and a boolean indicating whether is positively correlated to MOS. 
 
-This call to `compromise_NRpars.m` builds a two parameter linear model for four video quality datasets: ITS4S, ITS4S3, ITS4S4, and KonVID-1K. Dataset ITS4S4 focuses on a single impairment (pan speed) and was used to train the PanSpeed NR parameter 7 from `nrff_panIPS.m`. Consequently, the accuracy of PanSpeed is abnormally high for ITS4S4. 
+This call to `compromise_NRpars.m` builds a two parameter linear model for five image quality datasets: BID, CCRIQ, CID2013, CCRIQ2+VIME1, and ITS4S2. The two parameters are similar estimates of overall image blur, focusing on the most blurred areas.
 
 Omitting preliminary status reports, the above code writes the following information to the MATLAB command line: 
 ```
 Parameter List:
 1  unsharp
-2  PanSpeed
+2  viqet-sharpness
+
 
 MOS scaled so 0 = best, 1 = worst
 
 parameter scaling factors (before metric) are as follows:
-1 - ((par 1) - 0.000 ) /  3.0000
-1 - ((par 2) - 1.000 ) /  4.0000
+1 - ((par 1) - 0.000 ) /  4.0000
+1 - ((par 2) - 1.000 ) /  7.0000
 
 Parameter to parameter correlations, pooled data
     1     2    
-1   1.00  0.22 
-2   0.22  1.00 
+1   1.00  0.88 
+2   0.88  1.00 
+
 
 Parameter to dataset correlations
                        1     2    
-               its4s   0.30  0.10 
-              its4s3   0.48  0.35 
-              its4s4   0.51  0.79 
-            konvid1k   0.35  0.34 
-              pooled   0.34  0.29>  
+                 bid   0.51  0.47 
+               ccriq   0.61  0.67 
+             cid2013   0.73  0.74 
+                 C&V   0.50  0.46 
+              its4s2   0.55  0.61 
+              pooled   0.50  0.56 
+
 
 Linear metric weights and performance, when trained separately on each dataset
-               its4s    0.56 * par1 +  0.06 * par2 +  0.14  ( 0.30 correlation)
-              its4s3    0.69 * par1 +  0.39 * par2 +  0.04  ( 0.55 correlation)
-              its4s4    0.47 * par1 +  0.81 * par2 + -0.14  ( 0.81 correlation)
-            konvid1k    0.38 * par1 +  0.29 * par2 +  0.27  ( 0.45 correlation)
-              pooled    0.47 * par1 +  0.28 * par2 +  0.18  ( 0.41 correlation)
+                 bid    1.72 * par1 + -0.12 * par2 + -0.61  ( 0.51 correlation)
+               ccriq    0.24 * par1 +  0.86 * par2 +  0.01  ( 0.67 correlation)
+             cid2013    0.74 * par1 +  0.70 * par2 + -0.11  ( 0.75 correlation)
+                 C&V    1.23 * par1 +  0.04 * par2 + -0.17  ( 0.50 correlation)
+              its4s2   -0.12 * par1 +  0.77 * par2 +  0.19  ( 0.61 correlation)
+              pooled    0.09 * par1 +  0.73 * par2 +  0.12  ( 0.56 correlation)
 
-See figure 1 for weighted compromise
-```
+See figure 1 for weighted compromise```
 
 The figure (not shown) graphs metric performance (Pearson correlation) of different compromises between the two parameters. The weight of par1 decreases (100%, 90%, ..., 10%, 0%) while the weight of par2 increases (0%, 10%, ..., 90%, 100%).
 Thus, the plot helps the user understand the relative importance of each parameter for each dataset. 
