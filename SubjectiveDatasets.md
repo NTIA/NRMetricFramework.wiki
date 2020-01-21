@@ -93,7 +93,7 @@ The Institute for Telecommunication Sciences Four Second Dataset Two (its4s2) su
 ***
 
 ### **LIVE Public-Domain Subjective In the Wild Image Quality Challenge Database**
-Referred to as **livewild** for brevity, this dataset contains diverse bitmap and RV24 photographs from mobile devices, edited to (500 x 500) pixels.
+Referred to as **livewild** for brevity, this dataset contains diverse bitmap and RV24 photographs from mobile devices, edited to (500 x 500) pixels. Images 1113.jpg and 1124.jpg are omitted, due to an unexplained difference in image size.
 * [Publication](http://live.ece.utexas.edu/research/ChallengeDB/index.html)
 * [Download](http://live.ece.utexas.edu/research/ChallengeDB/index.html)
 * Inexact experiment design&mdash;various mobile devices and camera capture impairments
