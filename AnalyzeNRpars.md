@@ -36,4 +36,4 @@ Optional parameters, appended to the end of the function call. Some options cont
 Analyze NR parameters (calculated by an NRFF function) against one or more dataset.
 
 # Details
-This function helps the metric developer understand the performance of the NR parameter(s) calculated by one NRFF. It provides several different ways to analyze performance, including Pearson correlation, root mean squared error (RMSE), scatter plots. When called with multiple dataset (i.e., a vector containing two or more [dataset structures](DatasetStructure)), these analyses show comparative performance from one dataset to another. 
+This function helps the metric developer understand the performance of the NR parameter(s) calculated by one NRFF. It provides several different ways to analyze performance, including Pearson correlation, root mean squared error (RMSE), scatter plots. When called with multiple datasets (i.e., a vector containing two or more [dataset structures](DatasetStructure)), these analyses show comparative performance from one dataset to another. 
