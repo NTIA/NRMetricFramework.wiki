@@ -46,7 +46,7 @@ To simplify plotting and other analyses, the dataset structure contains two vers
 The first is "raw data" which refers to the MOS and SOS values produced by the subjective test. These values are held as reference and not used by any function. 
 The second, called MOS and SOS, must be linearly mapped to a [1..5] scale and are used for all later analyses. 
 
-JND values are always relative and as such do not have this problems.
+JND values are always relative and as such do not have this problem.
 
 ## Categories
 
