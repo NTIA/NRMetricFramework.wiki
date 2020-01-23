@@ -35,6 +35,8 @@ The Blurred Image Database (BID) contains 582 photographs with camera impairment
 * Diverse subject matter 
 * MATLAB variable: bid_dataset
 
+**Warning:** after downloading the BID dataset, the images must be recompressed with script `recompress_BID.m`. MATLAB's image read function (imread) has an unidentified problem that occurs sporadically. 
+
 ***
 
 ### **ccriq**
