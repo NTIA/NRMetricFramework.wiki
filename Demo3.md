@@ -29,7 +29,7 @@ The important thing is to have parameters calculated that strictly adhere to the
 
 Function [export_NRpars](export_NRpars) exports parameter data into an Excel or CSV file. This is the recommended method for building metrics in MATLAB. 
 
-This call exports the parameter data and MOS scores into an excel file named "example.xls".
+This call exports the parameter data and MOS scores into an Excel file named "example.xls".
 ```matlab
 >> export_NRpars(ccriq_dataset, [NR_pars_panIPS, NR_pars_blur], [], "excel", "example.xls");
 ```
@@ -69,7 +69,7 @@ Each linear metric coefficient is a fraction that indicates the importance of th
 >> compromise_NRpars([bid_dataset ccriq_dataset cid2013_dataset cv_dataset its4s2_dataset], base_dir, true, @nrff_blur, 1, true, @nrff_blur, 2, true)
 ```
 
-NR parameters are specified in triples: pointer to NRFF function, the parameter number (see [analyze_NRpars.m](AnalyzeNRpars)), and a boolean indicating whether is positively correlated to MOS. 
+NR parameters are specified in triples: pointer to NRFF function, the parameter number (see [analyze_NRpars.m](AnalyzeNRpars)), and a Boolean indicating whether is positively correlated to MOS. 
 
 This call to `compromise_NRpars.m` builds a two parameter linear model for five image quality datasets: BID, CCRIQ, CID2013, CCRIQ2+VIME1, and ITS4S2. The two parameters are similar estimates of overall image blur, focusing on the most blurred areas.
 
