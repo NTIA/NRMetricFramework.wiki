@@ -4,7 +4,7 @@ Most functions in this repository operate on datasets. For this to happen, we ne
 
 # Philosophy and Organization
 
-Each dataset is described in a single MATLAB variable, using structures. The top level structure describes one subjective test dataset (see Table 1. **Dataset Structure**). Embedded inside this is a list of that dataset's media (see Table 2. **Media Structure**). Functions [import_dataset.m](Importdataset) and [export_datset.m](Exportdataset) provide tools to create a dataset structure variables for new subjective tests. 
+Each dataset is described in a single MATLAB variable, using structures. The top level structure describes one subjective test dataset (see Table 1. **Dataset Structure**). Embedded inside this is a list of that dataset's media (see Table 2. **Media Structure**). Functions [import_dataset.m](Importdataset) and [export_datset.m](Exportdataset) provide tools to create dataset structure variables for new subjective tests. 
 
 The dataset structure is designed to offer flexible support for a variety of subjective tests that are suitable for NR metric development. 
 Full reference (FR) or reduced reference (RR) metrics are intentionally not supported, because this simplifies many aspects of the software framework. 
