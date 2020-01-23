@@ -93,7 +93,7 @@ Note that [analyze_NRpars.m](AnalyzeNRpars) only uses the **training data** for 
 
 We will now compare the performance of _blur_ for the CCRIQ dataset's main design variable: monitor resolution. 
 
-First, we will find out what [categories](DatasetStructure) available for the CCRIQ dataset using the *'info'* flag to **analyze_NRPars**.
+First, we will find out what [categories](DatasetStructure) are available for the CCRIQ dataset using the *'info'* flag to **analyze_NRPars**.
 
 ```matlab
 >> analyze_NRpars(ccriq_dataset, base_dir, @nrff_blur, 'info');
@@ -112,7 +112,7 @@ We want category four, monitor resolution.
 
 The below MATLAB command analyzes _blur_ for the CCRIQ dataset, split by monitor resolution, and creates three plots: 
 
-* overall
+* Overall
 * FHD monitor
 * 4K monitor 
 
