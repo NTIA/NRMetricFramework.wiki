@@ -29,7 +29,7 @@ A critical element of NR metric development is understanding how the metric resp
 We expect all NR metrics to be less accurate when run on images and videos not used for their training. 
 The gold standard is independent validation, for example by the Video Quality Experts Group (VQEG).
 One solution, popular for machine learning, is to randomly re-partition the data multiple times.
-That approach does not meet the needs of a multiple party collaborations, for which this repository was designed. 
+That approach does not meet the needs of multiple party collaborations, for which this repository was designed. 
 
 This repository uses verification data.
 That is, 10% of all media are held in reserve to verify the performance of NR parameters and NR metrics on media that are **never** used to train **any** NR parameter or NR metric.
