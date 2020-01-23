@@ -84,7 +84,7 @@ average          corr =  0.67  rmse =  0.76
 The function [analyze_NRpars.m](AnalyzeNRpars) calculates:
 * Pearson correlation
 * Root mean square error (RMSE)
-* NR parameter value percentiles (0%, 25%, 50%, 75%, and 100%),
+* NR parameter value percentiles (0%, 25%, 50%, 75%, and 100%)
 * A scatter plot (not shown) 
 
 Note that [analyze_NRpars.m](AnalyzeNRpars) only uses the **training data** for this analysis. 10% of CCRIQ's images are set aside as **verification data**. See the [dataset structure](DatasetStructure) discussion of training and verification for more information.
