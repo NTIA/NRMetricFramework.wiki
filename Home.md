@@ -17,7 +17,6 @@ This repository does not contain images and videos. See the [subjective datasets
 
 ## References
 - [Dataset Structure](DatasetStructure) — variables that describe subjective datasets
-- [License](License) — software disclaimer / release 
 - [List of Metrics](ListMetrics) — list of NR metrics in this repository
 - [Publications](Publications) — papers that describe this repository 
 - [Subjective Datasets](SubjectiveDatasets) — list of subjective datasets for no reference metric research
@@ -66,7 +65,3 @@ The first version of the code in this repository was designed and made available
 * The Public Safety Communications Research (PSCR) Division of the National Institute for Standards and Technology (NIST), an agency of the U.S. Department of Commerce (DOC)
 
 This repository was inspired by discussions and work conducted in the Video Quality Experts Group ([VQEG](https://www.its.bldrdoc.gov/vqeg/vqeg-home.aspx)), especially the efforts of the No Reference Metrics (NORM) project and the Video and Image Models for consumer content Evaluation (VIME) project.
-
-## License
-
-[License](License) — software disclaimer / release 
