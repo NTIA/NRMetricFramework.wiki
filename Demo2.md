@@ -23,7 +23,7 @@ The full specification of a NRFF is given in [calculate_NRpars](CalculateNRpars)
    [par_data]          = feature_function('pars', feature_data, fps, image_size);
 ```
 
-While the interface may look daunting, designing a feature function is ultimately not that difficult. The No-reference feature function (NRFF) can be thought of as a giant switch statement that executes differently depending upon the flags that are being passed in. All segments of this switch statement give a value to **data** which is then returned by the function.
+While the interface may look daunting, designing a feature function is ultimately not that difficult. The no-reference feature function (NRFF) can be thought of as a giant switch statement that executes differently depending upon the flags that are being passed in. All segments of this switch statement give a value to **data** which is then returned by the function.
 
 We will examine each function call in turn.
 
@@ -51,7 +51,7 @@ There is no particular formatting required aside from user preference.
 ```
 
 The 'feature_names' flag returns a cell array. Each cell contains the name of one NR feature calculated by this function. 
-The NR feature name strings are very important and must be unique, because [calculate_NRpars.m](CalculateNRpars) use these strings in its directory naming convention. 
+The NR feature name strings are very important and must be unique, because [calculate_NRpars.m](CalculateNRpars) uses these strings in its directory naming convention. 
 
 ### Parameter Names
 ```matlab
@@ -68,7 +68,7 @@ The 'parameter_names' flag returns a cell array. Each cell contains the name of 
  data = true;
 ```    
 
-This boolean flag tells [calculate_NRpars.m](CalculateNRpars) whether or not the features are calculated on the luma plane only (true) or if the calculations require color information (false)
+This boolean flag tells [calculate_NRpars.m](CalculateNRpars) whether the features are calculated on the luma plane only (true) or whether the calculations require color information (false)
 
 ### Read Mode
 ```matlab 
@@ -97,7 +97,7 @@ elseif strcmp(mode, 'pixels')
 ```    
 
 The meat of the calculation comes in here. In general, we note that features are
-any statistic/factor that derives from a single frame of video(or a single image).
+any statistic/factor that derives from a single frame of video (or a single image).
 In general, these are things like mean pixel value, or max pixel value, or whatever
 the end user would like.
 
@@ -141,15 +141,15 @@ To better understand the NRFF interface, we recommend looking at the following f
 
 ### nrff_auto_enhancement.m
 The 'unsharp' group calculates spatial information NR features from color images. 
-Each image or video frame is divided into 100 blocks, each similar in sized. 
+Each image or video frame is divided into 100 blocks, each similar in size. 
 The NR parameter uses the `image_size` input parameter in 'pars' mode to calculate a scaling factor that corrects for the reduced sensitivity of pixels in a 4K monitor compared to pixels in an HD monitor. 
 
 ### nrff_blur.m
 The `nrff_blur.m` function calculates multiple NR features and NR parameters.
 The 'blur' group calculates spatial information NR features from the luma plane that estimate sharpness and blur.
-The NR parameters that are based on the unsharp filter divide each image or video frame into 100 blocks, each similar in sized. 
+The NR parameters that are based on the unsharp filter divide each image or video frame into 100 blocks, each similar in size. 
 The `image_size` input parameter in 'pars' mode is used to calculate a scaling factor that corrects for the reduced sensitivity of pixels in a 4K monitor compared to pixels in an HD monitor. 
-The NR parameters that are based on the Laplacian and Sobel filters do not divide the image into blocks, but rather calculates statistics using all pixels. 
+The NR parameters that are based on the Laplacian and Sobel filters do not divide the image into blocks, but rather calculate statistics using all pixels. 
 
 ### nrff_PanIPS.m
 The 'PanIPS' group calculates temporal information (TI) NR features from the luma plane.
