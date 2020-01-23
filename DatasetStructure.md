@@ -137,7 +137,7 @@ jnd|	The just noticeable difference (JND) score; NaN if not available.
 codec| Character array, describing the video codec if known 
 profile	 | The video codec profile, if known
 dynamic_range | The dynamic range: 'sdr' for standard dynamic range, 'hdr' for high dynamic range
-color_space|	The color space of the Media (e.g., 'rgb', 'yuv422', 'yuv420')
+color_space|	The color space of the media (e.g., 'rgb', 'yuv422', 'yuv420')
 tv_standard|    Television standard (e.g., 'BT.709')
 display_ratio|	The display ratio (e.g., [16 9])
 category1 | Categorical value for category #1 (i.e., 'original', 'compressed', or 'error')
