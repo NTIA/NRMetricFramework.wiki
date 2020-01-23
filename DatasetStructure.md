@@ -119,7 +119,7 @@ Field Name | Description
 name|	The name of the media
 file|	File name (no path)
 bitsteam_usable| Boolean indicating whether the bit stream matches the impairments seen during the subjective test 
-image_rows|	The adjusted number of rows, when displayed on the subjective test monitor (see "display_rows" input argument to [import_dataset.m](ImportDataset)); this may not be match the image or video height
+image_rows|	The adjusted number of rows, when displayed on the subjective test monitor (see "display_rows" input argument to [import_dataset.m](ImportDataset)); this may not match the image or video height
 image_columns	|The adjusted number of columns, when displayed on the subjective test monitor  (see "display_cols" input argument to [import_dataset.m](ImportDataset)); this may not match the image or video width
 video_standard|	character array indicating scan format; must be either 'progressive', 'interlace_upper_field_first', or 'interlace_lower_field_first';
 fps|	The frames per second (fps) of the video; NaN for images
