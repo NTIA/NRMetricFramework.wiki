@@ -95,16 +95,16 @@ Field Name | Description
 test	|The name of the test
 path|	The absolute file path to the directory that contains the media in this dataset (images or videos)
 media | Vector of media structs, one for each media in the directory (see Table 2)
-is_mos|	Boolean flag stating if mean opinion scores (MOS) are available for the dataset
+is_mos|	Boolean flag stating whether mean opinion scores (MOS) are available for the dataset
 mos_range|	The range of values for the MOS scores (minimum, maximum)
 raw_mos_range|	The raw, unadjusted range of values for the MOS scores (minimum, maximum)
-category_list|	The list of possible categorical values, for the 8 categories. 
+category_list|	The list of possible categorical values for the 8 categories. 
 category_name|	Short descriptions of the 8 categories 
 miscellaneous|	Miscellaneous information
 sujson_file| File with sujson format specifying the subjective test. See www.vqeg.org.	
 version	| Version number of the dataset
 
-The "miscellaneous" field is allows the user to record unforseen data that this structure cannot otherwise accomodate. 
+The "miscellaneous" field allows the user to record unforeseen data that this structure cannot otherwise accommodate. 
 
 # Table 2. Media Structure
 
