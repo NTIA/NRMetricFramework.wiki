@@ -40,8 +40,8 @@ The verification media are marked in category 2 with the categorical value "veri
 The dataset structure currently accommodates two types of subjective ratings: mean opinion scores (MOS) from an absolute category rating (ACR) test and just noticeable differences (JND). 
 
 ACR MOSs are not "absolute", despite the name. 
-Each test produces MOSs on a unique scale based factors like the range of quality, subject opinions, etc. 
-Moreover, subjective tests are conducted on a numerous scales (e.g., [0..1], [1..5], [0..6], [0..11], [0..100]). 
+When we include a set of videos into different subjective tests, each using a [1..5] ACR scale, the ratings from each experiment will differ by a gain and offset (see ["An Objective Method for Combining Multiple Subjective Data Sets"](https://www.its.bldrdoc.gov/publications/details.aspx?pub=2578)).
+Additionally, the range of MOSs may vary (e.g., [0..1], [1..5], [0..6], [0..11], [0..100]). 
 To simplify plotting and other analyses, the dataset structure contains two versions of each media's subjective ratings.
 The first is "raw data" which refers to the MOS and SOS values produced by the subjective test. These values are held as reference and not used by any function. 
 The second, called MOS and SOS, must be linearly mapped to a [1..5] scale and are used for all later analyses. 
