@@ -28,5 +28,5 @@ Function `nrff_viqet.m` uses the laplacian filter to analyze the sharpness or bl
 - Attribution: Intel
 
 ## Pan Speed
-Function `nrff_PanIPS.m` was trained on the ITS4S4 dataset to detect the fall in quality associated with too-fast camera pans. PanIPS only considers the overall motion of the camera. PanIPS may make be inaccurate when given videos that contain complex motion (e.g., two large objects moving different directions). IPS refers to the speed of the pan, measured in images per second.
+Function `nrff_PanIPS.m` was trained on the ITS4S4 dataset to detect the fall in quality associated with too-fast camera pans. PanIPS only considers the overall motion of the camera. PanIPS may be inaccurate when given videos that contain complex motion (e.g., two large objects moving different directions). IPS refers to the speed of the pan, measured in images per second.
 - Attribution: Sam Elting and Margaret H. Pinson, NTIA/ITS
