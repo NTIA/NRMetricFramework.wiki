@@ -98,6 +98,6 @@ Function read_avi.m is more accurate than the video read function supplied by MA
 
 ## Details
 
-This function takes an avi. file and returns either an information struct about the video (if the 'info' flag is given to the function) or returns the matrix representation of the image in a given color space depending on the flags given to the function Ie.('YCbCr', 'RGB'). The function can also return the audio track and audio rate if requested (see inline documentation above).
+This function takes an avi. file and returns either an information struct about the video (if the 'info' flag is given to the function) or the matrix representation of the image in a given color space depending on the flags given to the function Ie.('YCbCr', 'RGB'). The function can also return the audio track and audio rate if requested (see inline documentation above).
 
-This function is provided and preferred over the normal Matlab reader function for .avi files because the current Matlab VideoReader function is unreliable and it's behavior is somewhat undefined. In general, prefer the provided functions over Matlab's unless otherwise specified.
+This function is provided and preferred over the normal MATLAB reader function for .avi files because the current MATLAB VideoReader function is unreliable and its behavior is somewhat undefined. In general, prefer the provided functions over MATLAB's unless otherwise specified.
