@@ -40,13 +40,13 @@ This code combines reading images and videos with standard pre-processing specif
 This function uses three different mechanisms to read media, depending on the file type:
 * Images in JPEG or PNG files
 * Videos in uncompressed AVI, YCbCr or RGB format
-* Any video file that can be read by Matlab’s `VideoReader` function 
+* Any video file that can be read by MATLAB’s `VideoReader` function 
 
-If the media is an image, the code uses matlab’s `Imread` function. 
+If the media is an image, the code uses MATLAB’s `Imread` function. 
 
 If the media is an uncompressed AVI file in either YCbCr or RGB color space, then the code uses the [read_avi.m](ReadAVI) function provided with this repository. The AVI file format has not changed in decades, and neither has this code. 
 
-Otherwise, the code uses Matlab’s `VideoReader` function. As of 2019, there are several unresolved bugs in Matlab’s `VideoReader` function that interact poorly with **read_media.m**. 
+Otherwise, the code uses Matlab’s `VideoReader` function. As of 2019, there are several unresolved bugs in MATLAB’s `VideoReader` function that interact poorly with **read_media.m**. 
 This may cause unreported read errors at the beginning or end of the video (e.g., frame read twice, frame skipped). 
 We recommend using function [convert_media.m](ConvertMedia) to convert such videos into uncompressed AVI files, to avoid these bugs. 
 
