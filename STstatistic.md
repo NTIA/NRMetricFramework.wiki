@@ -63,11 +63,11 @@ function [data,names] = st_statistic(request, raw_data, option)
 ```
 ## Usage
 
-This function can be thought of as a generic utility function that computes statistics. Given a reasonable understanding of statistics, there is no real reason to use this function (it's more or less trivial to use Matlab's built in functions) but this function is called in many other pieces of code. 
+This function can be thought of as a generic utility function that computes statistics. Given a reasonable understanding of statistics, there is no real reason to use this function (it's more or less trivial to use MATLAB's built in functions) but this function is called in many other pieces of code. 
 
 Give the function a particular request flag (Ie. "mean", "std", 'various') and the function will compute the requested statistic over the raw data. The data will either be coerced into a row vector ("ST" or "SpatialTemporal") or it will be split into frame level statistics by 'Spatial'.
 
 
 ## Details
 
-The function internally calls various Matlab functions to calculate the statistics. These are generally the functions like 'mean', 'std', 'corrcoef' etc.
+The function internally calls various MATLAB functions to calculate the statistics. These are generally the functions like 'mean', 'std', 'corrcoef' etc.
