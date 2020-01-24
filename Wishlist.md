@@ -1,6 +1,6 @@
 # Wishlist of Future Capabilities
 
-This wiki page identifies desired functions that are desired but not yet implemented. See [Demo #1](Demo1) for definitions.
+This wiki page identifies functions that are desired but not yet implemented. See [Demo #1](Demo1) for definitions.
 
 
 ## Python Implementation
@@ -17,7 +17,7 @@ These methods would also let experts quickly create datasets with objective JND 
 The code in this repository could support bit-stream algorithms for video quality analysis, if bitstream support were added to [read_media.m](ReadMedia). Ioannis Katsavounidis and Margaret Pinson propose the following. 
 
 Most of the quality information in an encoded video's bitstream is associated with quantization parameter (QP), quantization scale (QS), and motion vectors (MV).
-QP and QS are likely related, and each block may have zero, one or two MVs. 
+QP and QS are likely related, and each block may have zero, one, or two MVs. 
 Video coders use various block sizes, which may differ within a single image. 
 Thus, it would be easiest to report all values on a per-pixel basis. 
 
@@ -51,4 +51,4 @@ The ffmpeg software would be a suitable starting-point for this function. The ea
 
 ## Independent Metric 
 
-Currently, there is no way to export a metric outside of the Matlab ecosystem. The NR metric must either be implemented in another language, or the user must write a wrapper that reads an image or video and calculates the metric. 
+Currently, there is no way to export a metric outside of the MATLAB ecosystem. The NR metric must either be implemented in another language, or the user must write a wrapper that reads an image or video and calculates the metric. 
