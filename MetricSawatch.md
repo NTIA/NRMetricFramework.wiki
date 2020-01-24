@@ -22,7 +22,7 @@ The expected workflow is as follows:
 
 The data flow is: images / videos --> NR features --> NR parameters --> NR metric. 
 
-NR metrics can be calculated with using either the 'compose' mode or [calculate_NRpars.m](CalculateNRpars).
+NR metrics can be calculated by using either the 'compose' mode or [calculate_NRpars.m](CalculateNRpars).
 
 ## Details
 ### Satatch Version 1
