@@ -45,7 +45,7 @@ Taken together, functions import_dataset.m and [export_dataset](ExportDataset) c
 * Import the [dataset structure](DatasetStructure) with import_dataset.m
 * Save the [dataset structure](DatasetStructure) variable for later use 
 
-Alternatively, the user can manually assign field values in Matlab. In this case, the user is encouraged to check the validity of the modified structure by exporting the dataset, re-importing it, and comparing the results. 
+Alternatively, the user can manually assign field values in MATLAB. In this case, the user is encouraged to check the validity of the modified structure by exporting the dataset, re-importing it, and comparing the results. 
 
 ## Details
 ### Image and Video Files
@@ -54,7 +54,7 @@ When creating a new dataset from a directory of media, ensure that all media are
 The NRmetric repository uses different mechanisms to read the following types of media: 
 * Images in JPEG or PNG files
 * Videos in uncompressed AVI, YCbCr or RGB format
-* Any video file that can be read by Matlab’s VideoReader function 
+* Any video file that can be read by MATLAB’s VideoReader function 
 
 The 3rd option is not recommended due to unresolved bugs. See function [read_media.m](ReadMedia) and [convert_media.m](ConvertMedia) for details.
 
@@ -84,7 +84,7 @@ Function import_dataset.m has no way to assign subjective scores (e.g., MOS, SOS
 
 #### Spreadsheet
 
-The first option is to export the dataset into a spreadsheet using [export_dataset.m](ExportDataset). Insert the subjective data into the spreadsheet. The dataset will then need to be imported back into Matlab for usage by the other functions.
+The first option is to export the dataset into a spreadsheet using [export_dataset.m](ExportDataset). Insert the subjective data into the spreadsheet. The dataset will then need to be imported back into MATLAB for usage by the other functions.
 
 #### Manual Assignment
 
