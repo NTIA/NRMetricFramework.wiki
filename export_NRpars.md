@@ -73,7 +73,7 @@ to facilitate model development in other frameworks and programming languages.
 
 `export_NRpars` works generally by iteratively building a matrix from each NR_pars by pulling
 out the data for each parameter and appending the data as a column in the matrix. The MOS scores are pulled 
-directly from the dataset structure and is returned as a vector. 
+directly from the dataset structure and returned as a vector. 
 
 `export_NRpars` will also read from the dataset structure whether the corresponding row is training or verification
 data. Verification and testing are used interchangeably in the documentation. The resulting X and y matrices are then split and returned as `Xtrain, Xtest, ytrain, ytest` respectively. This is done to facilitate proper procedures for training and testing models. 
