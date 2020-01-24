@@ -40,7 +40,7 @@ Sawatch Version 1 is reported on a [5..1] scale. Three NR parameters provide RCA
 
 **Blur** combines quality estimations from two algorithms from `nrff_blur.m`. The first is based on the unsharp filter and finds the sharpest areas of an image by dividing the image into [100 blocks](Divide100Blocks). The second uses the Laplacian filter, as proposed by the VQEG Image Quality Evaluation Tool ([VIQET](https://github.com/VIQET)), and finds the sharpest areas of an image overall, on a pixel-by-pixel basis. Both algorithms perform similarly. 
 
-**PanSpeed** from `nrff_PanIPS.m` was trained on the ITS4S4 dataset, which contains only camera pans. **PanSpeed** only considers the overall motion of the camera. **PanSpeed** may make be inaccurate when given videos that contain complex motion (e.g., two large objects moving different directions). IPS refers to the speed of the pan, measured in images per second. 
+**PanSpeed** from `nrff_PanIPS.m` was trained on the ITS4S4 dataset, which contains only camera pans. **PanSpeed** only considers the overall motion of the camera. **PanSpeed** may be inaccurate when given videos that contain complex motion (e.g., two large objects moving different directions). IPS refers to the speed of the pan, measured in images per second. 
 
 **Sawatch** version 1 scales each NR parameter to [0..1], calculates the overall NR metric, and saves all data as per NR parameters. 
 The form of the Sawatch metric is a linear equation of the form:
