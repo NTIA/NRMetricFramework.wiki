@@ -110,7 +110,8 @@ Linear metric weights and performance, when trained separately on each dataset
               its4s2   -0.12 * par1 +  0.77 * par2 +  0.19  ( 0.61 correlation)
               pooled    0.09 * par1 +  0.73 * par2 +  0.12  ( 0.56 correlation)
 
-See figure 1 for weighted compromise```
+See figure 1 for weighted compromise
+```
 
 The figure (not shown) graphs metric performance (Pearson correlation) of different compromises between the two parameters. The weight of par1 decreases (100%, 90%, ..., 10%, 0%) while the weight of par2 increases (0%, 10%, ..., 90%, 100%).
 Thus, the plot helps the user understand the relative importance of each parameter for each dataset. 
