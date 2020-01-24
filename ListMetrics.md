@@ -16,7 +16,7 @@ Function [metric_sawatch.m](MetricSawatch) is provided as the basis for a series
 
 ## Contrast
 
-Function `nrff_auto_enhancement.m` calculates NR features and NR parameters that assess the while level (based on the luma plane) and overall contrast variability (using the RGB color space).
+Function `nrff_auto_enhancement.m` calculates NR features and NR parameters that assess the white level (based on the luma plane) and overall contrast variability (using the RGB color space).
 - Attribution: Margaret H. Pinson, NTIA/ITS
 
 ## Blurring
