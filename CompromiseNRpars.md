@@ -47,7 +47,7 @@ Inline Documentation
 
 - Correlation between predictor variables
 - Correlation between datasets and the linear model of all predictors
-- Graph mentioned above in the overview
+- Graph that shows how Pearson correlation changes as parameter weight `a` decreases and parameter weight `b` increases.
 
 ### Semantics
 
