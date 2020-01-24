@@ -113,7 +113,9 @@ Linear metric weights and performance, when trained separately on each dataset
 See figure 1 for weighted compromise
 ```
 
-The figure (not shown) graphs metric performance (Pearson correlation) of different compromises between the two parameters. The weight of par1 decreases (100%, 90%, ..., 10%, 0%) while the weight of par2 increases (0%, 10%, ..., 90%, 100%).
+![Figure 1. Compromise NRpars](https://github.com/NTIA/NRMetricFramework/blob/master/images/demo3_compromise_NRpars.jpg)
+
+This figure graphs metric performance (Pearson correlation) of different compromises between the two parameters. The weight of par1 decreases (100%, 90%, ..., 10%, 0%) while the weight of par2 increases (0%, 10%, ..., 90%, 100%).
 Thus, the plot helps the user understand the relative importance of each parameter for each dataset. 
 
 Function [compromise_NRpars.m](CompromiseNRpars) can also be called for three or more NR parameters. In this case, the above graph is omitted. The example call below shows the relative importance of the three NR parameters in version 1 of [metric Sawatch](MetricSawatch), for six image quality datasets and four video quality datasets.
