@@ -20,12 +20,14 @@ Function `nrff_auto_enhancement.m` calculates NR features and NR parameters that
 - Attribution: Margaret H. Pinson, NTIA/ITS
 
 ## Blurring
-Function `nrff_unsharp.m` uses the unsharp filter to analyze the sharpness or blurriness, based on the most in-focus areas of the image or video. Intentional blur is common for background areas, so this assessment uses best-case assessments that focus on the sharpest areas spatially. 
+Function `nrff_blur.m` parameter 'unsharp' uses the unsharp filter to analyze the sharpness or blurriness, based on the most in-focus areas of the image or video. Intentional blur is common for background areas, so this assessment uses best-case assessments that focus on the sharpest areas spatially. 
 - Attribution: Margaret H. Pinson, NTIA/ITS
 
-Function `nrff_viqet.m` uses the laplacian filter to analyze the sharpness or blurriness, based on the most in-focus areas of the image or video. Function `nrff_viqet.m` took as a starting point for metric development the the VQEG Image Quality Evaluation Tool ([VIQET](https://github.com/VIQET)), algorithm "sharpness3." Function `nrff_viqet.m` contains unused code for Kullback-Leibler divergence, which was used by a VIQET algorithm that was implemented but not developed further. 
+Function `nrff_blur.m` parameter 'viqet-sharpness' uses the laplacian filter to analyze the sharpness or blurriness, based on the most in-focus areas of the image or video. Function `nrff_viqet.m` took as a starting point for metric development the the VQEG Image Quality Evaluation Tool ([VIQET](https://github.com/VIQET)), algorithm "sharpness3." Function `nrff_viqet.m` contains unused code for Kullback-Leibler divergence, which was used by a VIQET algorithm that was implemented but not developed further. 
 - Attribution: Margaret H. Pinson, NTIA/ITS
 - Attribution: Intel
+
+The 'Blur' parameter in Sawatch is a weighted average of 'unsharp' and 'viqet-sharpness'.
 
 ## Pan Speed
 Function `nrff_PanIPS.m` was trained on the ITS4S4 dataset to detect the fall in quality associated with too-fast camera pans. PanIPS only considers the overall motion of the camera. PanIPS may be inaccurate when given videos that contain complex motion (e.g., two large objects moving different directions). IPS refers to the speed of the pan, measured in images per second.
