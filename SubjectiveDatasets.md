@@ -57,9 +57,10 @@ The Consumer Content Resolution and Image Quality Dataset (CCRIQ) explores the r
 
 ### **ccriq2+vime1**
 This dataset contains two sessions with different experiment designs: CCRIQ dataset 2 and Video and Image Models for consumer content Evaluation (VIME) dataset 1. Called "cv" for brevity, this small dataset compares two experiment designs for NR research.
-* Publication pending
+* [Publication](https://www.its.bldrdoc.gov/publications/details.aspx?pub=3239) 
 * Download from the Consumer Digital Video Library (CDVL, www.cdvl.org); key word search "ccriq2+viqe1"
 * Exploratory experiment design&mdash;identical scene compositions photographed with multiple cameras
+* **Suboptimal** (loose experiment design yielded unreliable data) 
 * Limited subject matter
 * MATLAB variable: cv_dataset
     * Category 5 = scene composition (11 scenes)
