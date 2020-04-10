@@ -5,6 +5,7 @@ This webpage identifies image quality analysis (IQA) and video quality analysis 
 * Simulated and outdated impairments are avoided
 * Video sequences are short (e.g., 4 seconds); temporal changes in quality are avoided 
 * The dataset implements an [unrepeated scene experiment design](https://link.springer.com/article/10.1007/s41233-019-0026-4)
+* The media depict modern camera systems
 
 Datasets labeled **suboptimal** fail to meet these critera.
 
@@ -142,7 +143,8 @@ The konvid1k dataset contains a large number of video sequences that include the
 * [Download](http://database.mmsp-kn.de/konvid-1k-database.html)
 * Rigorous experiment design&mdash;dataset was designed for NR metric development, using objective video selection criteria
 * Diverse subject matter 
-* Suboptimal (sequences contain temporal changes in quality)
+* **Suboptimal** (sequences contain temporal changes in quality)
+* **Suboptimal** (videos filmed 2004 to 2014, lower quality than contemporary cameras)
 * MATLAB variable: konvid1k_dataset
     * No categories available
 
