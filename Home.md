@@ -23,6 +23,7 @@ This repository does not contain images and videos. See the [subjective datasets
 - [import_dataset.m](ImportDataset)
 - [calculate_NRpars.m](CalculateNRpars)
 - [compromise_NRpars.m](CompromiseNRpars)
+- [ci_NRpars.m and ci_calc.m](ConfidenceIntervals) - new!
 
 ## Exporting Functions
 - [export_dataset.m](ExportDataset)
