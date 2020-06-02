@@ -54,7 +54,7 @@ LIVE-Wild        corr =  0.18  rmse =  0.80  percentiles [ 0.00, 0.00, 0.00, 0.0
 average          corr =  0.23  rmse =  0.79
 pooled           corr =  0.26  rmse =  0.80  percentiles [ 0.00, 0.00, 0.00, 0.00, 0.95]
 ```
-[[https://github.com/NTIA/NRMetricFramework/blob/ReportSawatch/images/sawatch_iqa_white_level.png]]
+[[https://github.com/NTIA/NRMetricFramework/blob/master/images/sawatch_iqa_white_level.png]]
 
 ### NR Parameter Blur
 
@@ -79,7 +79,7 @@ LIVE-Wild        corr =  0.50  rmse =  0.71  percentiles [ 0.23, 0.40, 0.45, 0.5
 average          corr =  0.51  rmse =  0.69
 pooled           corr =  0.44  rmse =  0.75  percentiles [ 0.11, 0.44, 0.51, 0.60, 1.00]
 ```
-[[https://github.com/NTIA/NRMetricFramework/blob/ReportSawatch/images/sawatch_iqa_blur.png]]
+[[https://github.com/NTIA/NRMetricFramework/blob/master/images/sawatch_iqa_blur.png]]
 
 ### NR Parameter Pan Speed
 
@@ -108,7 +108,7 @@ average          corr =   NaN  rmse =   Inf
 pooled           corr =  0.11  rmse =  0.83  percentiles [ 0.08, 0.08, 0.08, 0.08, 0.95]
 ```
 
-[[https://github.com/NTIA/NRMetricFramework/blob/ReportSawatch/images/sawatch_iqa_PanSpeed.png]]
+[[https://github.com/NTIA/NRMetricFramework/blob/master/images/sawatch_iqa_PanSpeed.png]]
 
 ### NR Metric Sawatch
 
@@ -133,4 +133,4 @@ average          corr =  0.54  rmse =  0.67
 pooled           corr =  0.35  rmse =  0.78  percentiles [ 0.09, 2.70, 2.98, 3.15, 3.57]
 ```
 
-[[https://github.com/NTIA/NRMetricFramework/blob/ReportSawatch/images/sawatch_iqa.png]]
+[[https://github.com/NTIA/NRMetricFramework/blob/master/images/sawatch_iqa.png]]
